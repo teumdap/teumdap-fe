@@ -22,7 +22,8 @@ import type {
 import type {
   BaseResponse,
   BaseResponseAccessTokenResponse,
-  BaseResponseVoid
+  BaseResponseVoid,
+  WebPushRegistrationRequest
 } from '../../models';
 
 import { fetcher } from '../../../fetcher';
@@ -30,6 +31,26 @@ import { fetcher } from '../../../fetcher';
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
+
+const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | undefined>)[]) => {
+  const seen = new Set<string>();
+  const layers: [string, string | readonly string[]][][] = [];
+  for (const source of sources.reverse()) {
+    if (!source) continue;
+    const entries = source instanceof Headers
+      ? source.entries()
+      : Symbol.iterator in source
+        ? Array.from(source as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string])
+        : Object.entries<string | readonly string[] | undefined>(source);
+    const layer: [string, string | readonly string[]][] = [];
+    for (const [name, value] of entries) {
+      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, value]);
+    }
+    for (const [name] of layer) seen.add(name.toLowerCase());
+    layers.push(layer);
+  }
+  return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
+};
 
 
 export const getRefreshUrl = () => {
@@ -122,16 +143,17 @@ export const useRefresh = <TError = BaseResponse,
 /**
  * 허용된 Origin에서 브라우저의 `refresh_token` 쿠키를 보내면 서버가 토큰을 폐기하고 쿠키를 삭제합니다.
  * 같은 회원의 유효한 Access 토큰을 `Authorization: Bearer <token>`으로 함께 보내면 그 토큰도 만료될 때까지 사용할 수 없습니다.
+ * 웹 푸시가 등록된 브라우저에서는 JSON 본문에 현재 브라우저의 `fid`를 보내면 해당 브라우저 등록도 해제합니다.
  * @summary 로그아웃
  */
-export const logout = async ( options?: Parameters<typeof fetcher>[1]): Promise<BaseResponseVoid> => {
+export const logout = async (webPushRegistrationRequest?: WebPushRegistrationRequest, options?: Parameters<typeof fetcher>[1]): Promise<BaseResponseVoid> => {
 
   return fetcher<BaseResponseVoid>(getLogoutUrl(),
   {
     ...options,
-    method: 'POST'
-
-
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(webPushRegistrationRequest)
   }
 );}
 
@@ -141,9 +163,9 @@ export const logout = async ( options?: Parameters<typeof fetcher>[1]): Promise<
 
 export const getLogoutMutationKey = () => ['logout'] as const;
 
-export const getLogoutMutationOptions = <TError = BaseResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,void, TContext>, request?: SecondParameter<typeof fetcher>}
-): UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,void, TContext> => {
+export const getLogoutMutationOptions = <TError = BaseResponseVoid | BaseResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,LogoutMutationVariables, TContext>, request?: SecondParameter<typeof fetcher>}
+): UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,LogoutMutationVariables, TContext> => {
 
 const mutationKey = getLogoutMutationKey();
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -155,10 +177,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof logout>>, void> = () => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof logout>>, LogoutMutationVariables> = (props) => {
+          const {data} = props ?? {};
 
-
-          return  logout(requestOptions)
+          return  logout(data,requestOptions)
         }
 
 
@@ -169,21 +191,22 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type LogoutMutationResult = NonNullable<Awaited<ReturnType<typeof logout>>>
-
-    export type LogoutMutationError = BaseResponse
-
+    export type LogoutMutationBody = WebPushRegistrationRequest | undefined
+    export type LogoutMutationError = BaseResponseVoid | BaseResponse
+    export type LogoutMutationVariables = {data?: WebPushRegistrationRequest}
 
     /**
  * 허용된 Origin에서 브라우저의 `refresh_token` 쿠키를 보내면 서버가 토큰을 폐기하고 쿠키를 삭제합니다.
  * 같은 회원의 유효한 Access 토큰을 `Authorization: Bearer <token>`으로 함께 보내면 그 토큰도 만료될 때까지 사용할 수 없습니다.
+ * 웹 푸시가 등록된 브라우저에서는 JSON 본문에 현재 브라우저의 `fid`를 보내면 해당 브라우저 등록도 해제합니다.
  * @summary 로그아웃
  */
-export const useLogout = <TError = BaseResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,void, TContext>, request?: SecondParameter<typeof fetcher>}
+export const useLogout = <TError = BaseResponseVoid | BaseResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,LogoutMutationVariables, TContext>, request?: SecondParameter<typeof fetcher>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof logout>>,
         TError,
-        void,
+        LogoutMutationVariables,
         TContext
       > => {
       return useMutation(getLogoutMutationOptions(options), queryClient);
