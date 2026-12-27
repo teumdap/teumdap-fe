@@ -5,6 +5,15 @@ export const NOTIFICATION_MESSAGES = {
   loadMore: "더 보기",
   listLabel: "알림 목록",
   unread: "안 읽음",
+  firstResponsePrompt: {
+    title: "첫 설문 응답을 축하해요!",
+    descriptionBefore: "이제 ",
+    descriptionStrong: "틈답을 홈 화면에 추가",
+    descriptionAfter: "해 보세요.\n앱처럼 바로 들어오고, 응답 알림도 실시간으로 받을 수 있어요.",
+    addApp: "추가하기",
+    later: "나중에",
+    laterNotice: "마이페이지에서 언제든 추가 방법을 확인할 수 있어요",
+  },
   guide: {
     addSteps: {
       title: "틈답을 홈 화면에 앱으로 추가하세요",

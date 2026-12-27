@@ -15,5 +15,12 @@ export const HOME_MESSAGES = {
     description: "새 설문이 올라오면 추천해 드릴게요.",
     refreshNotice: "추천은 매일 자정에 업데이트돼요.",
   },
+  signupBenefit: {
+    title: (payMinutes: number) =>
+      `🎁 신규 가입 혜택 설문 참여하고 \n도움 시간 ${payMinutes}분 받아가세요`,
+    description: "도움 시간을 모으면 내 설문의 응답을 받을 때 사용할 수 있어요",
+    join: "참여하기",
+    later: "나중에",
+  },
   unknownError: "UNKNOWN_ERROR",
 } as const;
