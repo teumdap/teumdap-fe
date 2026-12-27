@@ -13,11 +13,15 @@ import { invalidateSurveyQueries } from "@/api/invalidate-survey-queries";
 import { type ResponseId, type SurveyId } from "@/api/survey-response";
 import { showParticipationNotice } from "@/features/explore/components/participation-notice";
 import { EXPLORE_MESSAGES as MESSAGES } from "@/features/explore/explore-messages";
-import { parseCertificationResult } from "@/features/explore/lib/certification-response";
+import {
+  isFirstConfirmedResponse,
+  parseCertificationResult,
+} from "@/features/explore/lib/certification-response";
 import {
   type SurveyCertificationValues,
   surveyCertificationSchema,
 } from "@/features/explore/survey-certification-schema";
+import { useNotificationGuideStore } from "@/features/notification/hooks/use-notification-guide-store";
 import { UI_MESSAGES } from "@/lib/ui-messages";
 
 export function useSurveyCertification(
@@ -28,6 +32,9 @@ export function useSurveyCertification(
   const router = useRouter();
   const queryClient = useQueryClient();
   const submitting = useRef(false);
+  const openFirstResponsePrompt = useNotificationGuideStore(
+    (state) => state.openFirstResponsePrompt,
+  );
   const form = useForm<SurveyCertificationValues>({
     resolver: zodResolver(surveyCertificationSchema),
     mode: "onChange",
@@ -71,7 +78,13 @@ export function useSurveyCertification(
       // history 길이에는 외부 페이지도 포함되므로 검증한 앱 내 복귀 경로로 이동한다.
       router.replace(returnRoute);
       if (result.status === SurveySubmitResponseStatus.CONFIRMED)
-        toast.success(UI_MESSAGES.toast.helpTimeEarned(result.paidMinutes));
+        toast.success(UI_MESSAGES.toast.helpTimeEarned(result.paidMinutes), {
+          // 첫 응답이면 적립 토스트가 사라진 직후 앱 추가 권유 모달을 띄운다.
+          ...(isFirstConfirmedResponse(result) && {
+            onAutoClose: openFirstResponsePrompt,
+            onDismiss: openFirstResponsePrompt,
+          }),
+        });
       else showParticipationNotice(MESSAGES.responseNotAccepted);
     } catch (error) {
       showParticipationNotice(
