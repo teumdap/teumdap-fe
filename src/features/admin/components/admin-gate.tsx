@@ -30,6 +30,6 @@ export function AdminGate({ children }: { children: ReactNode }) {
     currentUserQuery.error,
     currentUserQuery.isPending,
   );
-  if (!canAccessAdmin(session, process.env.NODE_ENV)) return <AdminAccessDenied />;
+  if (!canAccessAdmin(session, currentUserQuery.data?.data?.role)) return <AdminAccessDenied />;
   return children;
 }
