@@ -28,6 +28,7 @@ export default defineConfig({
           explore: { query: { useInfinite: true, useInfiniteQueryParam: "cursor" } },
           myRegisteredSurveys: { query: { useInfinite: true, useInfiniteQueryParam: "cursor" } },
           mySurveyResponses: { query: { useInfinite: true, useInfiniteQueryParam: "cursor" } },
+          findPage: { query: { useInfinite: true, useInfiniteQueryParam: "cursor" } },
         },
         // 응답 본문(BaseResponse)만 돌려받고 HTTP 오류는 fetcher가 ApiError로 던진다
         fetch: { includeHttpResponseReturnType: false },
