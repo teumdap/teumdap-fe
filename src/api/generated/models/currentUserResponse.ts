@@ -9,6 +9,7 @@
  *
  * OpenAPI spec version: v1
  */
+import type { CurrentUserResponseRole } from './currentUserResponseRole';
 import type { CurrentUserResponseStatus } from './currentUserResponseStatus';
 
 /**
@@ -30,6 +31,8 @@ export interface CurrentUserResponse {
      * - `WITHDRAWN` 탈퇴
      */
   status?: CurrentUserResponseStatus;
+  /** 계정 역할입니다. USER는 일반 사용자, ADMIN은 관리자입니다. BONUS_ISSUER는 내부 운영 계정입니다. */
+  role?: CurrentUserResponseRole;
   /** 현재 도움 시간 잔액(분) */
   helpTimeMinutes?: number;
   /** 전체 알림 수신 설정 */
