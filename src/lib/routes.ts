@@ -27,6 +27,8 @@ export const ROUTES = {
     home: "/admin",
     reports: "/admin/reports",
     seedSurveys: "/admin/seed-surveys",
+    seedSurveyRegister: "/admin/seed-surveys/new",
+    seedSurvey: (surveyId: number) => `/admin/seed-surveys/${surveyId}` as const,
     helpTime: "/admin/help-time",
     recruitment: "/admin/recruitment",
     perceivedDuration: "/admin/perceived-duration",
@@ -36,4 +38,4 @@ export const ROUTES = {
 
 export type AppRoute =
   | Extract<(typeof ROUTES)[keyof typeof ROUTES], string>
-  | (typeof ROUTES.admin)[keyof typeof ROUTES.admin];
+  | Extract<(typeof ROUTES.admin)[keyof typeof ROUTES.admin], string>;

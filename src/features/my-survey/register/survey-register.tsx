@@ -1,5 +1,6 @@
 "use client";
 
+import { type ReactNode } from "react";
 import { FormProvider } from "react-hook-form";
 import { AppHeader } from "@/components/common/app-header";
 import { BottomCTA } from "@/components/common/bottom-cta";
@@ -7,28 +8,46 @@ import { ConfirmDialog } from "@/components/common/confirm-dialog";
 import { EmptyState } from "@/components/common/empty-state";
 import { HelpTimeChip } from "@/components/domain/help-time-chip";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
 import { SurveyRegisterSkeleton } from "@/features/my-survey/components/my-survey-skeletons";
 import { SurveyInfoStep } from "@/features/my-survey/register/components/survey-info-step";
 import { SurveyIntroStep } from "@/features/my-survey/register/components/survey-intro-step";
 import { SurveyScaleStep } from "@/features/my-survey/register/components/survey-scale-step";
 import { SurveyStepProgress } from "@/features/my-survey/register/components/survey-step-progress";
 import { SurveyTargetStep } from "@/features/my-survey/register/components/survey-target-step";
-import { useSurveyRegister } from "@/features/my-survey/register/hooks/use-survey-register";
+import {
+  type SurveyRegisterTarget,
+  useSurveyRegister,
+} from "@/features/my-survey/register/hooks/use-survey-register";
 import { SURVEY_REGISTER_MESSAGES as REGISTER_MESSAGES } from "@/features/my-survey/register/survey-register-messages";
 import { SURVEY_STEPS } from "@/features/my-survey/register/survey-register-schema";
 import { ROUTES } from "@/lib/routes";
 import { UI_MESSAGES } from "@/lib/ui-messages";
 
-export function SurveyRegister() {
-  const registration = useSurveyRegister();
+type SystemRegistration = SurveyRegisterTarget & {
+  initialFields: ReactNode;
+  costNotice: string;
+  publishDescription: (minutes: number) => string;
+};
+
+export function SurveyRegister({
+  systemRegistration,
+}: {
+  systemRegistration?: SystemRegistration;
+}) {
+  const registration = useSurveyRegister(systemRegistration);
   const { form, step, dialog, balanceQuery, targetOptionsQuery } = registration;
+  const isLoading = targetOptionsQuery.isPending || (!systemRegistration && balanceQuery.isPending);
+  const loadError = targetOptionsQuery.error ?? (!systemRegistration ? balanceQuery.error : null);
+  const isReady = targetOptionsQuery.isSuccess && (systemRegistration || balanceQuery.isSuccess);
   const previousStep = SURVEY_STEPS[step].previous;
   return (
     <>
       <AppHeader
         title={REGISTER_MESSAGES.title}
-        back={{ onBack: () => registration.handleRequestLeave(ROUTES.mySurvey) }}
+        back={{ onBack: () => registration.handleRequestLeave(registration.destination) }}
         rightSlot={
+          !systemRegistration &&
           balanceQuery.data !== undefined && (
             <div
               onClickCapture={(event) => {
@@ -49,27 +68,27 @@ export function SurveyRegister() {
           )
         }
       />
-      {(balanceQuery.isPending || targetOptionsQuery.isPending) && <SurveyRegisterSkeleton />}
-      {(balanceQuery.isError || targetOptionsQuery.isError) && (
+      {isLoading && <SurveyRegisterSkeleton />}
+      {loadError && (
         <div className="p-page-inset">
           <EmptyState
             title={REGISTER_MESSAGES.loadFailed}
-            description={
-              balanceQuery.error?.message ??
-              targetOptionsQuery.error?.message ??
-              REGISTER_MESSAGES.unknownError
-            }
+            description={loadError.message}
             action={{
               label: UI_MESSAGES.retry,
-              onClick: () => Promise.all([balanceQuery.refetch(), targetOptionsQuery.refetch()]),
+              onClick: () =>
+                Promise.all([
+                  ...(systemRegistration ? [] : [balanceQuery.refetch()]),
+                  targetOptionsQuery.refetch(),
+                ]),
               disabled: balanceQuery.isFetching || targetOptionsQuery.isFetching,
             }}
           />
         </div>
       )}
-      {balanceQuery.isSuccess && targetOptionsQuery.isSuccess && (
+      {isReady && targetOptionsQuery.data && (
         <FormProvider {...form}>
-          {balanceQuery.data < 0 && (
+          {!systemRegistration && balanceQuery.data !== undefined && balanceQuery.data < 0 && (
             <div className="p-page-inset">
               <Alert variant="destructive">
                 <AlertDescription>{REGISTER_MESSAGES.negativeHelpTime}</AlertDescription>
@@ -77,6 +96,7 @@ export function SurveyRegister() {
             </div>
           )}
           <div className="flex flex-col gap-8 px-page-inset pt-2 pb-10">
+            {step === "info" && systemRegistration?.initialFields}
             <SurveyStepProgress step={step} headingRef={registration.headingRef} />
             <form
               id="survey-register"
@@ -88,25 +108,57 @@ export function SurveyRegister() {
               {step === "info" && <SurveyInfoStep />}
               {step === "target" && <SurveyTargetStep options={targetOptionsQuery.data} />}
               {step === "intro" && <SurveyIntroStep />}
-              {step === "scale" && <SurveyScaleStep helpTimeBalance={balanceQuery.data} />}
+              {step === "scale" && (
+                <SurveyScaleStep
+                  helpTimeBalance={systemRegistration ? undefined : balanceQuery.data}
+                  systemCostNotice={systemRegistration?.costNotice}
+                />
+              )}
             </form>
           </div>
-          <BottomCTA
-            primaryAction={{
-              label: step === "scale" ? REGISTER_MESSAGES.register : REGISTER_MESSAGES.next,
-              type: "submit",
-              form: "survey-register",
-              disabled: step === "scale" ? !registration.canPublish : !registration.validStep,
-            }}
-            secondaryAction={
-              previousStep
-                ? {
-                    label: REGISTER_MESSAGES.previous,
-                    onClick: () => registration.handleChangeStep(previousStep),
-                  }
-                : undefined
-            }
-          />
+          {systemRegistration ? (
+            <div className="sticky bottom-0 mt-auto grid auto-cols-fr grid-flow-col gap-layout-gap bg-background p-page-inset">
+              {previousStep && (
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  disabled={registration.isPublishing}
+                  onClick={() => registration.handleChangeStep(previousStep)}
+                >
+                  {REGISTER_MESSAGES.previous}
+                </Button>
+              )}
+              <Button
+                variant="inverse"
+                size="lg"
+                type="submit"
+                form="survey-register"
+                disabled={
+                  registration.isPublishing ||
+                  (step === "scale" ? !registration.canPublish : !registration.validStep)
+                }
+              >
+                {step === "scale" ? REGISTER_MESSAGES.register : REGISTER_MESSAGES.next}
+              </Button>
+            </div>
+          ) : (
+            <BottomCTA
+              primaryAction={{
+                label: step === "scale" ? REGISTER_MESSAGES.register : REGISTER_MESSAGES.next,
+                type: "submit",
+                form: "survey-register",
+                disabled: step === "scale" ? !registration.canPublish : !registration.validStep,
+              }}
+              secondaryAction={
+                previousStep
+                  ? {
+                      label: REGISTER_MESSAGES.previous,
+                      onClick: () => registration.handleChangeStep(previousStep),
+                    }
+                  : undefined
+              }
+            />
+          )}
         </FormProvider>
       )}
       <ConfirmDialog
@@ -128,7 +180,9 @@ export function SurveyRegister() {
           if (!open) registration.setDialog(null);
         }}
         title={REGISTER_MESSAGES.publishTitle}
-        description={REGISTER_MESSAGES.publishDescription(registration.requiredHelpTime)}
+        description={(
+          systemRegistration?.publishDescription ?? REGISTER_MESSAGES.publishDescription
+        )(registration.requiredHelpTime)}
         confirmLabel={REGISTER_MESSAGES.register}
         cancelLabel={REGISTER_MESSAGES.cancel}
         onConfirm={registration.handleConfirmPublish}
