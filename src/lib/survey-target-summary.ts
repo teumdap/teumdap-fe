@@ -1,6 +1,6 @@
 import { type SurveyCreateRequest } from "@/api/generated/models";
 import { type ProfileOptions } from "@/components/domain/profile-form/profile-options-schema";
-import { EXPLORE_MESSAGES } from "@/features/explore/explore-messages";
+import { UI_MESSAGES } from "@/lib/ui-messages";
 
 export type SurveyTarget = Pick<
   SurveyCreateRequest,
@@ -63,7 +63,7 @@ export function getSurveyTargetSummary(target: SurveyTarget, options: ProfileOpt
       target.targetDescription?.trim(),
     ]
       .filter(Boolean)
-      .join(", ") || EXPLORE_MESSAGES.anyone
+      .join(", ") || UI_MESSAGES.anyone
   );
 }
 

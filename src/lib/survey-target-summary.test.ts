@@ -1,7 +1,10 @@
 import { expect, test } from "bun:test";
 import { type ProfileOptions } from "@/components/domain/profile-form/profile-options-schema";
-import { type SurveyTarget } from "@/features/explore/lib/survey-target-summary";
-import { getProfileMismatchLabels, getSurveyTargetSummary } from "./survey-target-summary";
+import {
+  getProfileMismatchLabels,
+  getSurveyTargetSummary,
+  type SurveyTarget,
+} from "./survey-target-summary";
 
 const options: ProfileOptions = {
   genders: [{ value: "FEMALE", label: "여성" }],
