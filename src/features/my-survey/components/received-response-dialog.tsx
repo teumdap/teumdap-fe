@@ -1,6 +1,7 @@
 import { Dialog } from "@base-ui/react/dialog";
 import dayjs from "dayjs";
 import Link from "next/link";
+import { type ReactNode } from "react";
 import { useReceivedResponseScreenshot } from "@/api/generated/endpoints/survey/survey";
 import { type SurveyId } from "@/api/survey-response";
 import CloseIcon from "@/assets/icons/close.svg";
@@ -61,7 +62,31 @@ export function ReceivedResponseDialog({
       },
     },
   );
-  const screenshotUrl = screenshotQuery.data;
+  return (
+    <ReceivedResponseDialogContent
+      response={response}
+      screenshot={screenshotQuery}
+      onImageError={onImageError}
+      onClose={onClose}
+      action={<ReportAction surveyId={surveyId} response={response} />}
+    />
+  );
+}
+
+export function ReceivedResponseDialogContent({
+  response,
+  screenshot,
+  action,
+  onImageError,
+  onClose,
+}: {
+  response: ReceivedResponse;
+  screenshot: { data?: string | null; isFetching: boolean; error: Error | null };
+  action: ReactNode;
+  onImageError: () => void;
+  onClose: () => void;
+}) {
+  const screenshotUrl = screenshot.data;
   return (
     <Dialog.Root
       open
@@ -120,15 +145,15 @@ export function ReceivedResponseDialog({
               </a>
             )}
           </div>
-          {screenshotQuery.isFetching && (
+          {screenshot.isFetching && (
             <LoadingSpinner placement="inline" label={MESSAGES.loadingImage} className="p-0" />
           )}
-          {screenshotQuery.isError && (
+          {screenshot.error && (
             <p role="status" className="text-caption-lg text-destructive">
-              {screenshotQuery.error.message}
+              {screenshot.error.message}
             </p>
           )}
-          <ReportAction surveyId={surveyId} response={response} />
+          {action}
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>
