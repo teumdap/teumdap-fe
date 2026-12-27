@@ -40,6 +40,7 @@ import type {
   BaseResponseReceivedSurveyResponsesResponse,
   BaseResponseReportDetailResponse,
   BaseResponseReportSubmitResponse,
+  BaseResponseRespondentReportDetailResponse,
   BaseResponseSurveyCloseResponse,
   BaseResponseSurveyCreateResponse,
   BaseResponseSurveyDetailResponse,
@@ -1703,6 +1704,119 @@ export function useReceivedResponseScreenshot<TData = Awaited<ReturnType<typeof 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getReceivedResponseScreenshotQueryOptions(surveyId,responseId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getRespondentReportDetailUrl = (reportId: number,) => {
+
+
+
+
+  return `/api/v1/surveys/reports/${reportId}/reclaim-detail`
+}
+
+/**
+ * 응답자가 자신의 응답에 대해 회수되었거나 회수 후 취소된 신고 내역을 조회합니다.
+ * @summary 내 응답의 도움 시간 회수 내역 조회
+ */
+export const respondentReportDetail = async (reportId: number, options?: Parameters<typeof fetcher>[1]): Promise<BaseResponseRespondentReportDetailResponse> => {
+
+  return fetcher<BaseResponseRespondentReportDetailResponse>(getRespondentReportDetailUrl(reportId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getRespondentReportDetailQueryKey = (reportId: number,) => {
+    return [
+    `/api/v1/surveys/reports/${reportId}/reclaim-detail`
+    ] as const;
+    }
+
+
+export const getRespondentReportDetailQueryOptions = <TData = Awaited<ReturnType<typeof respondentReportDetail>>, TError = BaseResponseRespondentReportDetailResponse>(reportId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof respondentReportDetail>>, TError, TData>>, request?: SecondParameter<typeof fetcher>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getRespondentReportDetailQueryKey(reportId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof respondentReportDetail>>> = ({ signal }) => respondentReportDetail(reportId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: reportId !== null && reportId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof respondentReportDetail>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type RespondentReportDetailQueryResult = NonNullable<Awaited<ReturnType<typeof respondentReportDetail>>>
+export type RespondentReportDetailQueryError = BaseResponseRespondentReportDetailResponse
+
+
+/**
+ * 응답자가 자신의 응답에 대해 회수되었거나 회수 후 취소된 신고 내역을 조회합니다.
+ * @summary 내 응답의 도움 시간 회수 내역 조회
+ */
+export function useRespondentReportDetail<TData = Awaited<ReturnType<typeof respondentReportDetail>>, TError = BaseResponseRespondentReportDetailResponse>(
+ reportId: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof respondentReportDetail>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof respondentReportDetail>>,
+          TError,
+          Awaited<ReturnType<typeof respondentReportDetail>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof fetcher>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * 응답자가 자신의 응답에 대해 회수되었거나 회수 후 취소된 신고 내역을 조회합니다.
+ * @summary 내 응답의 도움 시간 회수 내역 조회
+ */
+export function useRespondentReportDetail<TData = Awaited<ReturnType<typeof respondentReportDetail>>, TError = BaseResponseRespondentReportDetailResponse>(
+ reportId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof respondentReportDetail>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof respondentReportDetail>>,
+          TError,
+          Awaited<ReturnType<typeof respondentReportDetail>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof fetcher>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * 응답자가 자신의 응답에 대해 회수되었거나 회수 후 취소된 신고 내역을 조회합니다.
+ * @summary 내 응답의 도움 시간 회수 내역 조회
+ */
+export function useRespondentReportDetail<TData = Awaited<ReturnType<typeof respondentReportDetail>>, TError = BaseResponseRespondentReportDetailResponse>(
+ reportId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof respondentReportDetail>>, TError, TData>>, request?: SecondParameter<typeof fetcher>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * 응답자가 자신의 응답에 대해 회수되었거나 회수 후 취소된 신고 내역을 조회합니다.
+ * @summary 내 응답의 도움 시간 회수 내역 조회
+ */
+export function useRespondentReportDetail<TData = Awaited<ReturnType<typeof respondentReportDetail>>, TError = BaseResponseRespondentReportDetailResponse>(
+ reportId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof respondentReportDetail>>, TError, TData>>, request?: SecondParameter<typeof fetcher>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getRespondentReportDetailQueryOptions(reportId,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

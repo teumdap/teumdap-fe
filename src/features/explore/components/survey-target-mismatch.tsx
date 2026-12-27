@@ -3,8 +3,8 @@ import ArrowRightIcon from "@/assets/icons/arrow-right.svg";
 import ChevronUpIcon from "@/assets/icons/chevron-up.svg";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { EXPLORE_MESSAGES as MESSAGES } from "@/features/explore/explore-messages";
-import { type TargetMismatch } from "@/features/explore/lib/survey-target-summary";
 import { ROUTES } from "@/lib/routes";
+import { type TargetMismatch } from "@/lib/survey-target-summary";
 
 export function SurveyTargetMismatch({ mismatches }: { mismatches: TargetMismatch[] }) {
   return (

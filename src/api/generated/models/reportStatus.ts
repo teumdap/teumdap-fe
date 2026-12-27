@@ -18,7 +18,7 @@
  * - `REJECTED` 반려
  * - `CANCELED` 신고 취소
  *
- * 현재 신고 접수는 `PENDING_REVIEW`를 저장합니다. 이후 상태는 운영진 처리 단계에서 사용합니다.
+ * 신고는 `PENDING_REVIEW`로 접수되고 운영진이 회수하거나 반려합니다.
  */
 export type ReportStatus = typeof ReportStatus[keyof typeof ReportStatus];
 

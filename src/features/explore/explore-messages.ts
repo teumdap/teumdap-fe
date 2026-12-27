@@ -8,7 +8,6 @@ export const EXPLORE_MESSAGES = {
   loadingDetail: "설문 상세를 불러오고 있어요",
   rewardBadge: "보상 있음",
   reciprocalBadge: "내 설문에 답해준 분",
-  anyone: "누구나",
   target: "대상",
   duration: "소요 시간",
   reward: "보상",
@@ -21,6 +20,8 @@ export const EXPLORE_MESSAGES = {
   ownSurvey: "내가 올린 설문이에요",
   full: "지금은 자리가 모두 찼어요.\n참여 중인 분이 끝내지 못하면 자리가 다시 날 수 있어요.",
   closed: "모집이 마감된 설문이에요",
+  // shortcut: 기획 문구 확정 전 임시 문구. 확정되면 교체한다.
+  signupBenefitGranted: "가입 혜택은 한 번만 받을 수 있어요",
   notFoundTitle: "설문을 찾을 수 없어요",
   notFoundDescription: "전체 설문에서 다른 설문을 찾아보세요",
   goToList: "전체 설문 보기",

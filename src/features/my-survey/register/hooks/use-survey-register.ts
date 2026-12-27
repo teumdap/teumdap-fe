@@ -18,6 +18,7 @@ import {
   useMe,
   useProfileOptions,
 } from "@/api/generated/endpoints/user/user";
+import { type SurveyCreateRequest } from "@/api/generated/models";
 import { parseProfileOptions } from "@/components/domain/profile-form/profile-options-schema";
 import { useLeaveGuard } from "@/features/my-survey/register/hooks/use-leave-guard";
 import { toSurveyCreateRequest } from "@/features/my-survey/register/lib/survey-create-request";
@@ -42,8 +43,17 @@ import { UI_MESSAGES } from "@/lib/ui-messages";
 type RegisterDialog = { kind: "leave"; destination: AppRoute } | { kind: "publish" } | null;
 const INSUFFICIENT_HELP_TIME = "INSUFFICIENT_HELP_TIME";
 
-export function useSurveyRegister() {
+export type SurveyRegisterTarget = {
+  destination: AppRoute;
+  publish: (survey: SurveyCreateRequest) => Promise<string>;
+  canPublish: boolean;
+  isPending: boolean;
+  isDirty: boolean;
+};
+
+export function useSurveyRegister(target?: SurveyRegisterTarget) {
   const router = useRouter();
+  const destination = target?.destination ?? ROUTES.mySurvey;
   const queryClient = useQueryClient();
   const form = useForm<SurveyRegisterValues>({
     resolver: zodResolver(surveyRegisterSchema),
@@ -57,6 +67,7 @@ export function useSurveyRegister() {
   const leaving = useRef(false);
   const balanceQuery = useMe<number, Error>({
     query: {
+      enabled: !target,
       select: (response) => {
         const helpTimeBalance = response.data?.helpTimeMinutes;
         if (typeof helpTimeBalance !== "number" || !Number.isFinite(helpTimeBalance)) {
@@ -71,13 +82,16 @@ export function useSurveyRegister() {
   });
   const publishMutation = useRegister<Error>();
   const draft = useWatch({ control: form.control });
-  const validStep = isSurveyStepValid(step, draft);
+  const validStep =
+    isSurveyStepValid(step, draft) && (step !== "info" || !target || target.canPublish);
   const helpTimeCost =
     balanceQuery.data === undefined ? null : getHelpTimeCost(draft, balanceQuery.data);
-  const canPublish = validStep && helpTimeCost?.status === "affordable";
-  const requiredHelpTime =
-    helpTimeCost && helpTimeCost.status !== "incomplete" ? helpTimeCost.requiredHelpTime : 0;
-  const { releaseLeaveGuard } = useLeaveGuard(() => handleRequestLeave(ROUTES.mySurvey));
+  const requiredHelpTime = Number(draft.respondentCount) * Number(draft.durationMinutes);
+  const validCost = Number.isSafeInteger(requiredHelpTime) && requiredHelpTime > 0;
+  const canPublish =
+    validStep && validCost && (target ? target.canPublish : helpTimeCost?.status === "affordable");
+  const isPublishing = target?.isPending ?? publishMutation.isPending;
+  const { releaseLeaveGuard } = useLeaveGuard(() => handleRequestLeave(destination));
 
   function handleChangeStep(nextStep: SurveyRegisterStep) {
     setStep(nextStep);
@@ -96,8 +110,8 @@ export function useSurveyRegister() {
   }
 
   function handleRequestLeave(destination: AppRoute) {
-    if (publishMutation.isPending || leaving.current) return;
-    if (step === "info" && !isDirty) {
+    if (isPublishing || leaving.current) return;
+    if (step === "info" && !isDirty && !target?.isDirty) {
       void leaveRegistration(destination);
       return;
     }
@@ -105,6 +119,7 @@ export function useSurveyRegister() {
   }
 
   async function handleContinue() {
+    if (isPublishing || (step === "info" && target && !target.canPublish)) return;
     if (step === "scale") {
       if (canPublish) await form.handleSubmit(() => setDialog({ kind: "publish" }))();
       return;
@@ -115,7 +130,14 @@ export function useSurveyRegister() {
   }
 
   async function handleConfirmPublish() {
+    if (!canPublish || isPublishing) return;
     const survey = form.getValues();
+    if (target) {
+      const successMessage = await target.publish(toSurveyCreateRequest(survey));
+      await leaveRegistration(destination);
+      toast.success(successMessage);
+      return;
+    }
     await publishMutation.mutateAsync({ data: toSurveyCreateRequest(survey) });
     await Promise.all([
       queryClient.invalidateQueries({ queryKey: getMeQueryKey() }),
@@ -143,7 +165,9 @@ export function useSurveyRegister() {
     headingRef,
     balanceQuery,
     targetOptionsQuery,
-    requiredHelpTime,
+    requiredHelpTime: validCost ? requiredHelpTime : 0,
+    destination,
+    isPublishing,
     validStep,
     canPublish,
     handleChangeStep,
