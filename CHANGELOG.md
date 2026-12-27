@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.0](https://github.com/teumdap/teumdap-fe/compare/teumdap-fe-v0.4.0...teumdap-fe-v0.5.0) (2026-12-27)
+
+
+### Features
+
+* FCM 웹 푸시 등록과 수신 구현 ([#73](https://github.com/teumdap/teumdap-fe/issues/73)) ([1276af9](https://github.com/teumdap/teumdap-fe/commit/1276af9428d205b868c72d53f05a67c506e0a57c))
+* 알림 목록과 응답자 신고 내역 상세 구현 ([#72](https://github.com/teumdap/teumdap-fe/issues/72)) ([39bbf18](https://github.com/teumdap/teumdap-fe/commit/39bbf18d93089f4fd266219e37e77b92cd8b2e1c))
+* 앱 추가·알림 받기 안내 시트와 마이페이지 행 구현 ([#74](https://github.com/teumdap/teumdap-fe/issues/74)) ([535f5b4](https://github.com/teumdap/teumdap-fe/commit/535f5b4ee9ef9bf4b6296d4c8f6d596dc9246fc4))
+
 ## [0.4.0](https://github.com/teumdap/teumdap-fe/compare/teumdap-fe-v0.3.0...teumdap-fe-v0.4.0) (2026-12-27)
 
 
