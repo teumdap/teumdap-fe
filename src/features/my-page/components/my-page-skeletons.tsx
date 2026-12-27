@@ -31,12 +31,3 @@ export function HelpTimeHistorySkeleton() {
     </LoadingSkeleton>
   );
 }
-
-export function SettingsSkeleton() {
-  return (
-    <LoadingSkeleton className="flex min-h-control-lg items-center justify-between gap-3 border-b border-line-subtle p-3">
-      <Skeleton className="h-6 w-24" />
-      <Skeleton className="h-6 w-10 rounded-full" />
-    </LoadingSkeleton>
-  );
-}
