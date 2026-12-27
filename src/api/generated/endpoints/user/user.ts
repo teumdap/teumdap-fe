@@ -36,7 +36,9 @@ import type {
   BaseResponseNotificationSettingsResponse,
   BaseResponseOnboardingResponse,
   BaseResponseProfileOptionsResponse,
+  BaseResponseSignupBenefitModalDismissalResponse,
   BaseResponseUserProfileResponse,
+  BaseResponseVoid,
   MyHelpTimeParams,
   NicknameAvailabilityParams,
   NotificationSettingsUpdateRequest,
@@ -86,7 +88,84 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export const getMyProfileUrl = () => {
+export const getDismissSignupBenefitModalUrl = () => {
+
+
+
+
+  return `/api/v1/users/me/signup-benefit-modal/dismissal`
+}
+
+/**
+ * 로그인한 계정이 가입 혜택 모달에서 처음 ‘나중에’를 선택한 시각을 기록합니다.
+ * 요청 본문은 필요 없습니다. 여러 기기에서 재요청해도 처음 기록한 시각을 반환합니다.
+ * @summary 가입 혜택 모달 나중에 선택
+ */
+export const dismissSignupBenefitModal = async ( options?: Parameters<typeof fetcher>[1]): Promise<BaseResponseSignupBenefitModalDismissalResponse> => {
+
+  return fetcher<BaseResponseSignupBenefitModalDismissalResponse>(getDismissSignupBenefitModalUrl(),
+  {
+    ...options,
+    method: 'PUT'
+
+
+  }
+);}
+
+
+
+
+
+export const getDismissSignupBenefitModalMutationKey = () => ['dismissSignupBenefitModal'] as const;
+
+export const getDismissSignupBenefitModalMutationOptions = <TError = BaseResponse | BaseResponseSignupBenefitModalDismissalResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof dismissSignupBenefitModal>>, TError,void, TContext>, request?: SecondParameter<typeof fetcher>}
+): UseMutationOptions<Awaited<ReturnType<typeof dismissSignupBenefitModal>>, TError,void, TContext> => {
+
+const mutationKey = getDismissSignupBenefitModalMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof dismissSignupBenefitModal>>, void> = () => {
+
+
+          return  dismissSignupBenefitModal(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DismissSignupBenefitModalMutationResult = NonNullable<Awaited<ReturnType<typeof dismissSignupBenefitModal>>>
+
+    export type DismissSignupBenefitModalMutationError = BaseResponse | BaseResponseSignupBenefitModalDismissalResponse
+
+
+    /**
+ * 로그인한 계정이 가입 혜택 모달에서 처음 ‘나중에’를 선택한 시각을 기록합니다.
+ * 요청 본문은 필요 없습니다. 여러 기기에서 재요청해도 처음 기록한 시각을 반환합니다.
+ * @summary 가입 혜택 모달 나중에 선택
+ */
+export const useDismissSignupBenefitModal = <TError = BaseResponse | BaseResponseSignupBenefitModalDismissalResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof dismissSignupBenefitModal>>, TError,void, TContext>, request?: SecondParameter<typeof fetcher>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof dismissSignupBenefitModal>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getDismissSignupBenefitModalMutationOptions(options), queryClient);
+    }
+    export const getMyProfileUrl = () => {
 
 
 
@@ -708,6 +787,10 @@ export const getMeUrl = () => {
  * `role`이 `ADMIN`이면 관리자 화면을 표시할 수 있습니다.
  * `helpTimeMinutes`는 분 단위 잔액입니다. 시간 계정이 없으면 `0`이며 잔액이 음수면 그대로 반환합니다.
  * `notificationEnabled`는 전체 알림 수신 설정입니다.
+ * `signupBenefitReceived`는 가입 혜택 지급 이력 여부입니다.
+ * `signupBenefitSurveyId`는 참여 가능한 가입 혜택 설문 ID입니다. 유효한 참여가 있으면 해당 설문을 우선하고,
+ * 없으면 참여 가능한 최신 설문을 반환합니다. 이미 혜택을 받았거나 온보딩 전이거나 대상 설문이 없으면 `null`입니다.
+ * `signupBenefitModalDismissedAt`은 이 계정으로 처음 ‘나중에’를 선택한 시각입니다. 선택 전에는 `null`입니다.
  * @summary 내 정보 조회
  */
 export const me = async ( options?: Parameters<typeof fetcher>[1]): Promise<BaseResponseCurrentUserResponse> => {
@@ -760,6 +843,10 @@ export type MeQueryError = BaseResponse
  * `role`이 `ADMIN`이면 관리자 화면을 표시할 수 있습니다.
  * `helpTimeMinutes`는 분 단위 잔액입니다. 시간 계정이 없으면 `0`이며 잔액이 음수면 그대로 반환합니다.
  * `notificationEnabled`는 전체 알림 수신 설정입니다.
+ * `signupBenefitReceived`는 가입 혜택 지급 이력 여부입니다.
+ * `signupBenefitSurveyId`는 참여 가능한 가입 혜택 설문 ID입니다. 유효한 참여가 있으면 해당 설문을 우선하고,
+ * 없으면 참여 가능한 최신 설문을 반환합니다. 이미 혜택을 받았거나 온보딩 전이거나 대상 설문이 없으면 `null`입니다.
+ * `signupBenefitModalDismissedAt`은 이 계정으로 처음 ‘나중에’를 선택한 시각입니다. 선택 전에는 `null`입니다.
  * @summary 내 정보 조회
  */
 export function useMe<TData = Awaited<ReturnType<typeof me>>, TError = BaseResponse>(
@@ -778,6 +865,10 @@ export function useMe<TData = Awaited<ReturnType<typeof me>>, TError = BaseRespo
  * `role`이 `ADMIN`이면 관리자 화면을 표시할 수 있습니다.
  * `helpTimeMinutes`는 분 단위 잔액입니다. 시간 계정이 없으면 `0`이며 잔액이 음수면 그대로 반환합니다.
  * `notificationEnabled`는 전체 알림 수신 설정입니다.
+ * `signupBenefitReceived`는 가입 혜택 지급 이력 여부입니다.
+ * `signupBenefitSurveyId`는 참여 가능한 가입 혜택 설문 ID입니다. 유효한 참여가 있으면 해당 설문을 우선하고,
+ * 없으면 참여 가능한 최신 설문을 반환합니다. 이미 혜택을 받았거나 온보딩 전이거나 대상 설문이 없으면 `null`입니다.
+ * `signupBenefitModalDismissedAt`은 이 계정으로 처음 ‘나중에’를 선택한 시각입니다. 선택 전에는 `null`입니다.
  * @summary 내 정보 조회
  */
 export function useMe<TData = Awaited<ReturnType<typeof me>>, TError = BaseResponse>(
@@ -796,6 +887,10 @@ export function useMe<TData = Awaited<ReturnType<typeof me>>, TError = BaseRespo
  * `role`이 `ADMIN`이면 관리자 화면을 표시할 수 있습니다.
  * `helpTimeMinutes`는 분 단위 잔액입니다. 시간 계정이 없으면 `0`이며 잔액이 음수면 그대로 반환합니다.
  * `notificationEnabled`는 전체 알림 수신 설정입니다.
+ * `signupBenefitReceived`는 가입 혜택 지급 이력 여부입니다.
+ * `signupBenefitSurveyId`는 참여 가능한 가입 혜택 설문 ID입니다. 유효한 참여가 있으면 해당 설문을 우선하고,
+ * 없으면 참여 가능한 최신 설문을 반환합니다. 이미 혜택을 받았거나 온보딩 전이거나 대상 설문이 없으면 `null`입니다.
+ * `signupBenefitModalDismissedAt`은 이 계정으로 처음 ‘나중에’를 선택한 시각입니다. 선택 전에는 `null`입니다.
  * @summary 내 정보 조회
  */
 export function useMe<TData = Awaited<ReturnType<typeof me>>, TError = BaseResponse>(
@@ -808,6 +903,10 @@ export function useMe<TData = Awaited<ReturnType<typeof me>>, TError = BaseRespo
  * `role`이 `ADMIN`이면 관리자 화면을 표시할 수 있습니다.
  * `helpTimeMinutes`는 분 단위 잔액입니다. 시간 계정이 없으면 `0`이며 잔액이 음수면 그대로 반환합니다.
  * `notificationEnabled`는 전체 알림 수신 설정입니다.
+ * `signupBenefitReceived`는 가입 혜택 지급 이력 여부입니다.
+ * `signupBenefitSurveyId`는 참여 가능한 가입 혜택 설문 ID입니다. 유효한 참여가 있으면 해당 설문을 우선하고,
+ * 없으면 참여 가능한 최신 설문을 반환합니다. 이미 혜택을 받았거나 온보딩 전이거나 대상 설문이 없으면 `null`입니다.
+ * `signupBenefitModalDismissedAt`은 이 계정으로 처음 ‘나중에’를 선택한 시각입니다. 선택 전에는 `null`입니다.
  * @summary 내 정보 조회
  */
 export function useMe<TData = Awaited<ReturnType<typeof me>>, TError = BaseResponse>(
@@ -827,7 +926,84 @@ export function useMe<TData = Awaited<ReturnType<typeof me>>, TError = BaseRespo
 
 
 
-export const getMyHelpTimeUrl = (params?: MyHelpTimeParams,) => {
+export const getWithdrawUrl = () => {
+
+
+
+
+  return `/api/v1/users/me`
+}
+
+/**
+ * 로그인한 회원의 카카오 연결을 해제하고 탈퇴를 완료합니다.
+ * 성공하면 Refresh 쿠키를 만료합니다. 같은 Access 토큰이 유효한 동안 이 요청을 재시도할 수 있습니다.
+ * @summary 회원 탈퇴
+ */
+export const withdraw = async ( options?: Parameters<typeof fetcher>[1]): Promise<BaseResponseVoid> => {
+
+  return fetcher<BaseResponseVoid>(getWithdrawUrl(),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getWithdrawMutationKey = () => ['withdraw'] as const;
+
+export const getWithdrawMutationOptions = <TError = BaseResponse | BaseResponseVoid,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof withdraw>>, TError,void, TContext>, request?: SecondParameter<typeof fetcher>}
+): UseMutationOptions<Awaited<ReturnType<typeof withdraw>>, TError,void, TContext> => {
+
+const mutationKey = getWithdrawMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof withdraw>>, void> = () => {
+
+
+          return  withdraw(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type WithdrawMutationResult = NonNullable<Awaited<ReturnType<typeof withdraw>>>
+
+    export type WithdrawMutationError = BaseResponse | BaseResponseVoid
+
+
+    /**
+ * 로그인한 회원의 카카오 연결을 해제하고 탈퇴를 완료합니다.
+ * 성공하면 Refresh 쿠키를 만료합니다. 같은 Access 토큰이 유효한 동안 이 요청을 재시도할 수 있습니다.
+ * @summary 회원 탈퇴
+ */
+export const useWithdraw = <TError = BaseResponse | BaseResponseVoid,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof withdraw>>, TError,void, TContext>, request?: SecondParameter<typeof fetcher>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof withdraw>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getWithdrawMutationOptions(options), queryClient);
+    }
+    export const getMyHelpTimeUrl = (params?: MyHelpTimeParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {

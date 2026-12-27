@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import ShareIosIcon from "@/assets/icons/share-ios.svg";
 import SquarePlusIcon from "@/assets/icons/square-plus.svg";
+import { FirstResponsePrompt } from "@/features/notification/components/first-response-prompt";
 import { GuideSheet } from "@/features/notification/components/guide-sheet";
 import {
   type InstallPromptEvent,
@@ -137,8 +138,17 @@ function DeniedContent({ paths }: { paths: readonly string[] }) {
   );
 }
 
-/** @description 안내 시트를 그리고 진행한다. 로그인 화면 묶음에 한 번 둔다 */
+/** @description 앱 추가·알림 안내 시트와 첫 응답 권유 모달. 로그인 화면 묶음에 한 번 둔다 */
 export function NotificationGuide() {
+  return (
+    <>
+      <GuideSheets />
+      <FirstResponsePrompt />
+    </>
+  );
+}
+
+function GuideSheets() {
   const { sheet, history, openSheet, goNext, goPrevious, close, setInstallPrompt } =
     useNotificationGuideStore();
   const { notificationQuery, isSaving, saveNotificationEnabled } = useNotificationSetting();

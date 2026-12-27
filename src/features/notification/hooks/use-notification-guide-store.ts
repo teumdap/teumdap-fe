@@ -11,11 +11,14 @@ type NotificationGuideState = {
   sheet: GuideSheet | null;
   history: GuideSheet[];
   installPrompt: InstallPromptEvent | null;
+  isFirstResponsePromptOpen: boolean;
   openSheet: (sheet: GuideSheet) => void;
   goNext: (sheet: GuideSheet | null) => void;
   goPrevious: () => void;
   close: () => void;
   setInstallPrompt: (installPrompt: InstallPromptEvent | null) => void;
+  openFirstResponsePrompt: () => void;
+  closeFirstResponsePrompt: () => void;
 };
 
 /** @description 마이페이지·설정·홈 화면 앱 첫 실행 등 여러 화면에서 같은 안내 시트를 열기 위한 상태 */
@@ -23,6 +26,7 @@ export const useNotificationGuideStore = create<NotificationGuideState>((set) =>
   sheet: null,
   history: [],
   installPrompt: null,
+  isFirstResponsePromptOpen: false,
   openSheet: (sheet) => set({ sheet, history: [] }),
   goNext: (nextSheet) =>
     set((state) =>
@@ -37,4 +41,6 @@ export const useNotificationGuideStore = create<NotificationGuideState>((set) =>
     })),
   close: () => set({ sheet: null, history: [] }),
   setInstallPrompt: (installPrompt) => set({ installPrompt }),
+  openFirstResponsePrompt: () => set({ isFirstResponsePromptOpen: true }),
+  closeFirstResponsePrompt: () => set({ isFirstResponsePromptOpen: false }),
 }));

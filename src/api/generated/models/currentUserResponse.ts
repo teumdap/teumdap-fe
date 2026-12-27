@@ -13,7 +13,7 @@ import type { CurrentUserResponseRole } from './currentUserResponseRole';
 import type { CurrentUserResponseStatus } from './currentUserResponseStatus';
 
 /**
- * 로그인한 사용자의 기본 정보, 도움 시간과 알림 설정
+ * 로그인한 사용자의 기본 정보, 도움 시간, 알림 설정과 가입 혜택 정보
  */
 export interface CurrentUserResponse {
   /** 사용자 ID */
@@ -37,4 +37,16 @@ export interface CurrentUserResponse {
   helpTimeMinutes?: number;
   /** 전체 알림 수신 설정 */
   notificationEnabled?: boolean;
+  /** 가입 혜택 지급 이력 여부입니다. 혜택을 소진했거나 만료되어도 true입니다. */
+  signupBenefitReceived?: boolean;
+  /**
+     * 참여할 가입 혜택 설문 ID입니다. 이미 수령했거나 온보딩 전이거나 참여할 설문이 없으면 null입니다.
+     * @nullable
+     */
+  signupBenefitSurveyId?: number | null;
+  /**
+     * 가입 혜택 모달에서 처음 ‘나중에’를 선택한 시각입니다. 선택 전에는 null입니다.
+     * @nullable
+     */
+  signupBenefitModalDismissedAt?: string | null;
 }
