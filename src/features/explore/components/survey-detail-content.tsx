@@ -5,12 +5,9 @@ import { SurveyParticipationActions } from "@/features/explore/components/survey
 import { SurveyTargetMismatch } from "@/features/explore/components/survey-target-mismatch";
 import { EXPLORE_MESSAGES as MESSAGES } from "@/features/explore/explore-messages";
 import { type SurveyDetailData } from "@/features/explore/lib/survey-detail";
-import {
-  getProfileMismatchLabels,
-  getSurveyTargetSummary,
-} from "@/features/explore/lib/survey-target-summary";
 import dayjs from "@/lib/dayjs";
 import { formatHelpTime } from "@/lib/format-help-time";
+import { getProfileMismatchLabels, getSurveyTargetSummary } from "@/lib/survey-target-summary";
 import { UI_MESSAGES } from "@/lib/ui-messages";
 
 export function SurveyDetailContent({
