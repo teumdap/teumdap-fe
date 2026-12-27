@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.0](https://github.com/teumdap/teumdap-fe/compare/teumdap-fe-v0.5.0...teumdap-fe-v0.6.0) (2026-12-27)
+
+
+### Features
+
+* 알림 받기 토글을 설정에서 빼고 마이페이지로 일원화 ([#77](https://github.com/teumdap/teumdap-fe/issues/77)) ([044a106](https://github.com/teumdap/teumdap-fe/commit/044a1062e3757ee4009523c8e7d5acdb2ea9bc30))
+* 홈 가입 혜택 모달과 첫 응답 앱 추가 권유 모달 구현 ([#78](https://github.com/teumdap/teumdap-fe/issues/78)) ([2efce98](https://github.com/teumdap/teumdap-fe/commit/2efce98b63686a5dcc14d8c2c330e6b4f2148bf1))
+
 ## [0.5.0](https://github.com/teumdap/teumdap-fe/compare/teumdap-fe-v0.4.0...teumdap-fe-v0.5.0) (2026-12-27)
 
 
