@@ -48,7 +48,8 @@ export function useSettings() {
   async function handleLogout() {
     if (isBusy) return;
     try {
-      await logout.mutateAsync();
+      // shortcut: 웹 푸시 등록(fid) 해제는 알림 작업에서 함께 보낸다.
+      await logout.mutateAsync({});
     } catch (error) {
       handleLogoutError(error);
     } finally {

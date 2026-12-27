@@ -55,7 +55,8 @@ test("처리 상태별 안내와 색, 돌려받은 시간이 있으면 숫자 �
 test("돌려받은 시간 필드가 없거나 null이어도 파싱", () => {
   expect(parseReportDetail({ data: report }).reclaimedMinutes).toBeUndefined();
   expect(
-    parseReportDetail({ data: { ...report, reclaimedMinutes: null } as ReportDetailResponse })
-      .reclaimedMinutes,
+    parseReportDetail({
+      data: { ...report, reclaimedMinutes: null } as unknown as ReportDetailResponse,
+    }).reclaimedMinutes,
   ).toBeNull();
 });

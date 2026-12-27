@@ -8,7 +8,6 @@ export const EXPLORE_MESSAGES = {
   loadingDetail: "설문 상세를 불러오고 있어요",
   rewardBadge: "보상 있음",
   reciprocalBadge: "내 설문에 답해준 분",
-  anyone: "누구나",
   target: "대상",
   duration: "소요 시간",
   reward: "보상",

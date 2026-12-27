@@ -4,9 +4,9 @@ import { SurveyRecruitmentProgress } from "@/components/domain/survey-recruitmen
 import { Badge } from "@/components/ui/badge";
 import { EXPLORE_MESSAGES as MESSAGES } from "@/features/explore/explore-messages";
 import { type ExploreSurveyData } from "@/features/explore/lib/explore-surveys";
-import { getSurveyTargetSummary } from "@/features/explore/lib/survey-target-summary";
 import { formatHelpTime } from "@/lib/format-help-time";
 import { ROUTES } from "@/lib/routes";
+import { getSurveyTargetSummary } from "@/lib/survey-target-summary";
 
 export function SurveyCard({
   survey,
