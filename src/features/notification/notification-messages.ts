@@ -5,7 +5,50 @@ export const NOTIFICATION_MESSAGES = {
   loadMore: "더 보기",
   listLabel: "알림 목록",
   unread: "안 읽음",
-  permissionDenied: "브라우저 설정에서 알림을 허용해 주세요",
+  guide: {
+    addSteps: {
+      title: "틈답을 홈 화면에 앱으로 추가하세요",
+      steps: [
+        { before: "Safari나 Chrome의 ", strong: "“공유 버튼”", after: " 누르기" },
+        { before: "", strong: "“홈 화면에 추가”", after: " 선택" },
+        { before: "", strong: "“추가 버튼”", after: " 누르기" },
+      ],
+      addKey: "추가",
+    },
+    openApp: {
+      title: "추가한 틈답 앱을 열어 주세요",
+      app: "앱",
+      note: "*아이폰은 바탕화면에 생긴 틈답 앱을 눌러 들어와야 알림을 켤 수 있어요",
+    },
+    enable: {
+      title: "이제 알림을 켜 주세요",
+      description: "내 설문에 응답이 오면 실시간으로 알려드릴게요.",
+      previewTitle: "새 응답이 도착했어요",
+      previewBody: "내 설문에 응답 1건이 들어왔어요.",
+      previewTime: "지금",
+      submit: "알림 받기",
+    },
+    denied: {
+      title: "휴대폰 알림이 꺼져 있어요",
+      description: "아래 위치에서 알림을 허용해 주세요.",
+      ios: ["내 휴대폰의 설정 앱 > 알림 > 틈답"],
+      android: [
+        "Chrome에서 열었다면\nChrome 설정 → 사이트 설정 → 알림",
+        "앱으로 추가했다면\n설정 → 애플리케이션 → 틈답 → 알림",
+      ],
+    },
+    inAppBrowser: {
+      title: "다른 브라우저로 열어 주세요",
+      description:
+        "카카오톡 안에서는 홈 화면 추가가 안 될 수 있어요.\nSafari나 Chrome에서 열어 주세요.",
+    },
+    // shortcut: 이미 홈 화면 앱으로 쓰는 중일 때 문구는 디자인에 없어 임시 문구.
+    alreadyInstalled: "이미 홈 화면 앱으로 사용 중이에요",
+    next: "다음",
+    previous: "이전",
+    confirm: "확인",
+    step: (step: number, total: number) => `${step}/${total}`,
+  },
   types: {
     NEW_SURVEY_RESPONSE: {
       title: "새 응답이 도착했어요",

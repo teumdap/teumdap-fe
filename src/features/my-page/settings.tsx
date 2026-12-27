@@ -6,8 +6,8 @@ import { AppHeader } from "@/components/common/app-header";
 import { ConfirmDialog } from "@/components/common/confirm-dialog";
 import { EmptyState } from "@/components/common/empty-state";
 import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
 import { SettingsSkeleton } from "@/features/my-page/components/my-page-skeletons";
+import { NotificationToggleRow } from "@/features/my-page/components/notification-toggle-row";
 import { useSettings } from "@/features/my-page/hooks/use-settings";
 import { SETTINGS_MESSAGES as MESSAGES } from "@/features/my-page/settings-messages";
 import { UI_MESSAGES } from "@/lib/ui-messages";
@@ -15,8 +15,13 @@ import { UI_MESSAGES } from "@/lib/ui-messages";
 export function Settings() {
   const router = useRouter();
   const [isLogoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
-  const { notificationQuery, isBusy, handleChangeNotifications, handleLogout, handleLogoutError } =
-    useSettings();
+  const {
+    notificationQuery,
+    isBusy,
+    handleChangeNotificationEnabled,
+    handleLogout,
+    handleLogoutError,
+  } = useSettings();
   return (
     <>
       <AppHeader title={MESSAGES.title} back={{ onBack: () => router.back() }} />
@@ -34,18 +39,13 @@ export function Settings() {
           />
         )}
         {notificationQuery.isSuccess && (
-          <div className="flex min-h-control-lg items-center justify-between gap-3 border-b border-line-subtle p-3">
-            <label htmlFor="notification-enabled" className="text-label-lg">
-              {MESSAGES.notifications}
-            </label>
-            <Switch
-              id="notification-enabled"
-              checked={notificationQuery.data}
-              disabled={isBusy}
-              onCheckedChange={handleChangeNotifications}
-              className="border-2 [--switch-height:--spacing(6)] [--switch-thumb-offset:--spacing(4)] [--switch-width:--spacing(10)] **:data-[slot=switch-thumb]:size-5 data-unchecked:bg-(--surface-neutral-primary-pressed)"
-            />
-          </div>
+          <NotificationToggleRow
+            id="notification-enabled"
+            label={MESSAGES.notifications}
+            notificationEnabled={notificationQuery.data}
+            disabled={isBusy}
+            onChangeNotificationEnabled={handleChangeNotificationEnabled}
+          />
         )}
         <Button
           variant="ghost"
