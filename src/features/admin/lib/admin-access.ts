@@ -1,3 +1,4 @@
+import { ApiError } from "@/api/fetcher";
 import { CurrentUserResponseStatus } from "@/api/generated/models/currentUserResponseStatus";
 import { type AuthState } from "@/lib/auth-session";
 
@@ -9,4 +10,9 @@ export function canAccessAdmin(session: AuthState, environment: string): boolean
     session.kind === "member" &&
     session.status === CurrentUserResponseStatus.ACTIVE
   );
+}
+
+/** @description 어드민 API의 403은 재시도로 풀리지 않는 권한 문제라 조회 실패와 구분한다. */
+export function isAdminForbidden(error: unknown) {
+  return error instanceof ApiError && error.status === 403;
 }

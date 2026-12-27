@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
+import { ApiError } from "@/api/fetcher";
 import { CurrentUserResponseStatus } from "@/api/generated/models/currentUserResponseStatus";
-import { canAccessAdmin } from "@/features/admin/lib/admin-access";
+import { canAccessAdmin, isAdminForbidden } from "@/features/admin/lib/admin-access";
 import { type AuthState } from "@/lib/auth-session";
 
 const sessions = [
@@ -27,4 +28,10 @@ describe("관리자 임시 접근 정책", () => {
       for (const session of sessions) expect(canAccessAdmin(session, environment)).toBe(false);
     }
   });
+});
+
+test("어드민 API 403만 권한 없음으로 구분", () => {
+  expect(isAdminForbidden(new ApiError(403, { error: { code: "FORBIDDEN" } }))).toBe(true);
+  expect(isAdminForbidden(new ApiError(500, null))).toBe(false);
+  expect(isAdminForbidden(new Error("FORBIDDEN"))).toBe(false);
 });
