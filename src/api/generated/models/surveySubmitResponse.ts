@@ -13,7 +13,7 @@ import type { SurveySubmitResponseRejectionReason } from './surveySubmitResponse
 import type { SurveySubmitResponseStatus } from './surveySubmitResponseStatus';
 
 /**
- * 응답 인증 제출 결과와 도움 시간 잔액
+ * 응답 인증 제출 결과, 도움 시간 잔액, 계정의 확정 응답 수
  */
 export interface SurveySubmitResponse {
   /** 제출한 응답 ID */
@@ -28,4 +28,6 @@ export interface SurveySubmitResponse {
   balanceMinutes?: number;
   /** 자리 부족 또는 슬롯 만료로 불인정되면 `SLOT_UNAVAILABLE`, 확정되면 null */
   rejectionReason?: SurveySubmitResponseRejectionReason;
+  /** 조회 시점에 계정이 보유한 모든 설문 유형의 CONFIRMED 응답 수 */
+  confirmedResponseCount?: number;
 }
