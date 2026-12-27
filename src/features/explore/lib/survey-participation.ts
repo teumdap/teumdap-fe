@@ -9,6 +9,7 @@ const notices = {
   [ActionReason.NO_SLOT_AVAILABLE]: MESSAGES.full,
   [ActionReason.PROFILE_MISMATCH]: MESSAGES.notTarget,
   [ActionReason.START_REQUIRED]: MESSAGES.startFirst,
+  [ActionReason.SIGNUP_BENEFIT_ALREADY_GRANTED]: MESSAGES.signupBenefitGranted,
   DAILY_HELP_TIME_LIMIT_REACHED: MESSAGES.dailyLimit,
 };
 export function getParticipationNotice(reason: string | null | undefined) {
