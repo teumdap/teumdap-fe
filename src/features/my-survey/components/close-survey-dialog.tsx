@@ -13,6 +13,39 @@ export function CloseSurveyDialog({
   onClose: () => void;
 }) {
   const { closeMutation } = useSurveyRecruitment();
+  return (
+    <CloseSurveyDialogContent
+      survey={survey}
+      onClose={onClose}
+      onConfirm={async () => {
+        const response = await closeMutation.mutateAsync({ surveyId: survey.surveyId });
+        showSurveyClosed(response.data?.returnedMinutes);
+      }}
+    />
+  );
+}
+
+export function showSurveyClosed(returnedMinutes: number | undefined) {
+  if (
+    returnedMinutes === undefined ||
+    !Number.isSafeInteger(returnedMinutes) ||
+    returnedMinutes < 0
+  )
+    throw new Error(MESSAGES.unknownError);
+  toast.success(MESSAGES.closeSuccess(returnedMinutes));
+}
+
+export function CloseSurveyDialogContent({
+  survey,
+  onClose,
+  onConfirm,
+  closingNotice = MESSAGES.reopenNotice,
+}: {
+  survey: Pick<RegisteredSurvey, "durationMinutes" | "recruitment">;
+  onClose: () => void;
+  onConfirm: () => Promise<void>;
+  closingNotice?: string;
+}) {
   // 마감 전 안내용 예상치이며 실제 반환량은 마감 응답을 사용한다.
   const estimatedRefund = survey.recruitment.remainingCount * survey.durationMinutes;
   return (
@@ -26,23 +59,13 @@ export function CloseSurveyDialog({
         <ul className="list-disc pl-5 text-label-md leading-relaxed">
           <li>{MESSAGES.refundNotice(survey.recruitment.remainingCount, estimatedRefund)}</li>
           <li>{MESSAGES.pendingResponseNotice(survey.recruitment.inProgressCount)}</li>
-          <li>{MESSAGES.reopenNotice}</li>
+          <li>{closingNotice}</li>
         </ul>
       }
       confirmLabel={MESSAGES.closeConfirm}
       cancelLabel={SURVEY_REGISTER_MESSAGES.cancel}
       dismissOnBackdrop
-      onConfirm={async () => {
-        const response = await closeMutation.mutateAsync({ surveyId: survey.surveyId });
-        const returnedMinutes = response.data?.returnedMinutes;
-        if (
-          !Number.isSafeInteger(returnedMinutes) ||
-          returnedMinutes === undefined ||
-          returnedMinutes < 0
-        )
-          throw new Error(MESSAGES.unknownError);
-        toast.success(MESSAGES.closeSuccess(returnedMinutes));
-      }}
+      onConfirm={onConfirm}
       onConfirmError={(error) =>
         toast.error(error instanceof Error ? error.message : MESSAGES.unknownError)
       }

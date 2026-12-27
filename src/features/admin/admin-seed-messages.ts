@@ -1,0 +1,43 @@
+export const ADMIN_SEED_MESSAGES = {
+  description:
+    "신규 가입 혜택용 시드 설문과, 순환을 돕기 위한 추가 시드 설문을 등록합니다. 설문 등록 화면은 일반 사용자가 쓰는 화면을 그대로 가져옵니다.",
+  register: "설문 등록하기",
+  systemNotice: '등록 주체와 시간은 시스템 계정("틈답")이며 마이너스 한도가 없습니다.',
+  listTitle: "등록한 시드 설문",
+  search: "설문 제목 검색",
+  listNotice: "등록한 시드 설문은 목록과 상세에 일반 설문처럼 나옵니다.",
+  empty: "조건에 맞는 시드 설문이 없어요",
+  loading: "시드 설문을 불러오고 있어요",
+  surveyType: "설문 유형",
+  types: { GENERAL: "일반", SIGNUP_BENEFIT: "가입 혜택", CIRCULATION_SEED: "순환" },
+  typeOptions: { SIGNUP_BENEFIT: "가입 혜택용", CIRCULATION_SEED: "순환용" },
+  columns: {
+    createdAt: "등록 일시",
+    surveyType: "유형",
+    title: "제목",
+    externalUrl: "설문 링크",
+    durationMinutes: "소요(분)",
+    target: "대상",
+    targetCount: "목표 인원",
+    confirmedCount: "확정 인원",
+    inProgressCount: "진행 중 인원",
+  },
+  costNotice: "시스템 계정에서 차감되며, 마이너스 한도가 없습니다.",
+  publishDescription: (minutes: number) =>
+    `시스템 계정에서 ${minutes}분을 차감해 시드 설문을 올릴까요?`,
+  published: (chargedMinutes: number, systemBalance: number) =>
+    `시드 설문을 등록했어요. ${chargedMinutes}분 차감 · 시스템 잔액 ${systemBalance}분`,
+  registeredBy: "등록",
+  closedBy: "마감",
+  reclaim: "보상 회수",
+  reason: "회수 사유",
+  requiredReason: "회수 사유를 입력해 주세요",
+  reasonLimit: "250자 이하로 입력해 주세요",
+  reclaimTitle: "보상을 회수할까요?",
+  reclaimNotice:
+    "응답자의 도움 시간을 시스템 계정으로 회수하고, 응답자에게 회수 알림을 보내요. 처리 결과는 되돌릴 수 없어요.",
+  reclaimed: "응답 보상을 회수했어요",
+  reclaimUnavailable: "이미 신고 처리됐거나 회수 기한이 지난 응답이에요.",
+  closeNotice: "마감한 시드 설문은 다시 열 수 없어요.",
+  unknownError: "UNKNOWN_ERROR",
+} as const;
