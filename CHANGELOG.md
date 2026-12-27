@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.4.0](https://github.com/teumdap/teumdap-fe/compare/teumdap-fe-v0.3.0...teumdap-fe-v0.4.0) (2026-12-27)
+
+
+### Features
+
+* 어드민 공통 레이아웃과 접근 제어 및 표 도구 구현 ([#62](https://github.com/teumdap/teumdap-fe/issues/62)) ([f8c46d9](https://github.com/teumdap/teumdap-fe/commit/f8c46d966285051a2370e79c9a14b6026304380c))
+* 어드민 도움 시간 요약 및 내역 조회 구현 ([#66](https://github.com/teumdap/teumdap-fe/issues/66)) ([b7d4195](https://github.com/teumdap/teumdap-fe/commit/b7d419564dfb4fb900576884ae5d50eb4be83acb))
+* 어드민 시드 설문 등록 및 응답 관리 구현 ([#65](https://github.com/teumdap/teumdap-fe/issues/65)) ([429fbd8](https://github.com/teumdap/teumdap-fe/commit/429fbd8be05fd3ec7fe057583d1ebd62eb722083))
+* 어드민 신고 처리 화면 구현 ([#64](https://github.com/teumdap/teumdap-fe/issues/64)) ([e793dbe](https://github.com/teumdap/teumdap-fe/commit/e793dbea7cad41a66a2bd98dc90c1af8a1c86670))
+* 어드민 신고 처리·시드 설문·도움 시간 반영 ([7c2b92f](https://github.com/teumdap/teumdap-fe/commit/7c2b92f1a0bb1a57218883bdf12af06c6a1d1f50))
+* 어드민 접근을 회원 역할로 판단하고 API 클라이언트 재생성 ([#68](https://github.com/teumdap/teumdap-fe/issues/68)) ([a019360](https://github.com/teumdap/teumdap-fe/commit/a0193605154ac75d81b29e033d4cd351324da0fb))
+
+
+### Bug Fixes
+
+* 가입 혜택 이미 받은 설문의 참여 불가 안내 추가 ([#69](https://github.com/teumdap/teumdap-fe/issues/69)) ([9a75862](https://github.com/teumdap/teumdap-fe/commit/9a7586202e5cf7beeae390ab7c95ebb6442eb3f9))
+
 ## [0.3.0](https://github.com/teumdap/teumdap-fe/compare/teumdap-fe-v0.2.0...teumdap-fe-v0.3.0) (2026-12-24)
 
 
