@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/teumdap/teumdap-fe/compare/teumdap-fe-v0.6.0...teumdap-fe-v0.7.0) (2026-12-27)
+
+
+### Features
+
+* 설정에 탈퇴하기와 탈퇴 확인 모달 추가 ([#81](https://github.com/teumdap/teumdap-fe/issues/81)) ([3bfabfb](https://github.com/teumdap/teumdap-fe/commit/3bfabfb2aa42c03750c29c7327d324e43bc369b9))
+
 ## [0.6.0](https://github.com/teumdap/teumdap-fe/compare/teumdap-fe-v0.5.0...teumdap-fe-v0.6.0) (2026-12-27)
 
 
