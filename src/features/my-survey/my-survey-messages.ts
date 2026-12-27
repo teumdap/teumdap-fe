@@ -96,6 +96,23 @@ export const MY_SURVEY_MESSAGES = {
     },
     backToResponses: "받은 응답 보기",
   },
+  reclaimDetail: {
+    title: "신고 내역 상세",
+    loading: "신고 내역을 불러오고 있어요",
+    reclaimedNotice: (minutes: number | null) =>
+      minutes === null
+        ? "신고로 도움 시간이 회수되었어요"
+        : `신고로 도움 시간 ${minutes}분이 회수되었어요`,
+    // shortcut: 이의 제기 인정 후 문구는 디자인에 없어 임시 문구. 기획 확정 후 교체한다.
+    canceledNotice: "이의 제기가 인정되어 회수가 취소됐어요",
+    reclaimedBadge: "회수",
+    canceledBadge: "회수 취소",
+    reason: "회수 사유",
+    inquiry: {
+      beforeLink: "이의가 있으시면 ",
+      afterLink: "를 통해 메일을 보내 주세요. 운영진이 확인한 뒤 메일로 알려 드려요.",
+    },
+  },
   reportDetail: {
     title: "신고 내역 상세",
     loading: "신고 내역을 불러오고 있어요",

@@ -10,18 +10,23 @@
  * OpenAPI spec version: v1
  */
 import {
+  useInfiniteQuery,
   useMutation,
   useQuery
 } from '@tanstack/react-query';
 import type {
   DataTag,
   DefinedInitialDataOptions,
+  DefinedUseInfiniteQueryResult,
   DefinedUseQueryResult,
+  InfiniteData,
   MutationFunction,
   QueryClient,
   QueryFunction,
   QueryKey,
   UndefinedInitialDataOptions,
+  UseInfiniteQueryOptions,
+  UseInfiniteQueryResult,
   UseMutationOptions,
   UseMutationResult,
   UseQueryOptions,
@@ -262,11 +267,96 @@ export const findPage = async (params?: FindPageParams, options?: Parameters<typ
 
 
 
+export const getFindPageInfiniteQueryKey = (params?: FindPageParams,) => {
+    return [
+    'infinite', `/api/v1/notifications`, ...(params ? [params] : [])
+    ] as const;
+    }
+
 export const getFindPageQueryKey = (params?: FindPageParams,) => {
     return [
     `/api/v1/notifications`, ...(params ? [params] : [])
     ] as const;
     }
+
+
+export const getFindPageInfiniteQueryOptions = <TData = InfiniteData<Awaited<ReturnType<typeof findPage>>, FindPageParams['cursor']>, TError = BaseResponseCursorSliceResponseNotificationResponse>(params?: FindPageParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof findPage>>, TError, TData, QueryKey, FindPageParams['cursor']>>, request?: SecondParameter<typeof fetcher>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getFindPageInfiniteQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof findPage>>, QueryKey, FindPageParams['cursor']> = ({ signal, pageParam }) => findPage({...params, 'cursor': pageParam ?? params?.['cursor']}, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseInfiniteQueryOptions<Awaited<ReturnType<typeof findPage>>, TError, TData, QueryKey, FindPageParams['cursor']> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type FindPageInfiniteQueryResult = NonNullable<Awaited<ReturnType<typeof findPage>>>
+export type FindPageInfiniteQueryError = BaseResponseCursorSliceResponseNotificationResponse
+
+
+/**
+ * 최근 30일의 알림을 최신순으로 조회합니다.
+ * @summary 내 알림 목록 조회
+ */
+export function useFindPageInfinite<TData = InfiniteData<Awaited<ReturnType<typeof findPage>>, FindPageParams['cursor']>, TError = BaseResponseCursorSliceResponseNotificationResponse>(
+ params: undefined |  FindPageParams, options: { query:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof findPage>>, TError, TData, QueryKey, FindPageParams['cursor']>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findPage>>,
+          TError,
+          Awaited<ReturnType<typeof findPage>>, QueryKey
+        > , 'initialData'
+      >, request?: SecondParameter<typeof fetcher>}
+ , queryClient?: QueryClient
+  ):  DefinedUseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * 최근 30일의 알림을 최신순으로 조회합니다.
+ * @summary 내 알림 목록 조회
+ */
+export function useFindPageInfinite<TData = InfiniteData<Awaited<ReturnType<typeof findPage>>, FindPageParams['cursor']>, TError = BaseResponseCursorSliceResponseNotificationResponse>(
+ params?: FindPageParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof findPage>>, TError, TData, QueryKey, FindPageParams['cursor']>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findPage>>,
+          TError,
+          Awaited<ReturnType<typeof findPage>>, QueryKey
+        > , 'initialData'
+      >, request?: SecondParameter<typeof fetcher>}
+ , queryClient?: QueryClient
+  ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * 최근 30일의 알림을 최신순으로 조회합니다.
+ * @summary 내 알림 목록 조회
+ */
+export function useFindPageInfinite<TData = InfiniteData<Awaited<ReturnType<typeof findPage>>, FindPageParams['cursor']>, TError = BaseResponseCursorSliceResponseNotificationResponse>(
+ params?: FindPageParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof findPage>>, TError, TData, QueryKey, FindPageParams['cursor']>>, request?: SecondParameter<typeof fetcher>}
+ , queryClient?: QueryClient
+  ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * 최근 30일의 알림을 최신순으로 조회합니다.
+ * @summary 내 알림 목록 조회
+ */
+export function useFindPageInfinite<TData = InfiniteData<Awaited<ReturnType<typeof findPage>>, FindPageParams['cursor']>, TError = BaseResponseCursorSliceResponseNotificationResponse>(
+ params?: FindPageParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof findPage>>, TError, TData, QueryKey, FindPageParams['cursor']>>, request?: SecondParameter<typeof fetcher>}
+ , queryClient?: QueryClient
+ ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getFindPageInfiniteQueryOptions(params,options)
+
+  const query = useInfiniteQuery(queryOptions, queryClient) as  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
 
 
 export const getFindPageQueryOptions = <TData = Awaited<ReturnType<typeof findPage>>, TError = BaseResponseCursorSliceResponseNotificationResponse>(params?: FindPageParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findPage>>, TError, TData>>, request?: SecondParameter<typeof fetcher>}

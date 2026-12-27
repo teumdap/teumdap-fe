@@ -5,40 +5,18 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { setAccessToken } from "@/api/fetcher";
 import { useLogout } from "@/api/generated/endpoints/auth/auth";
-import {
-  getMeQueryKey,
-  useMe,
-  useUpdateNotificationSettings,
-} from "@/api/generated/endpoints/user/user";
-import { type BaseResponseCurrentUserResponse } from "@/api/generated/models";
-import { parseNotificationEnabled } from "@/features/my-page/lib/notification-settings";
 import { MY_PAGE_MESSAGES } from "@/features/my-page/my-page-messages";
+import { useNotificationGuide } from "@/features/notification/hooks/use-notification-guide";
+import { readStoredFid, unregisterWebPush } from "@/features/notification/lib/web-push";
 import { isUnauthorized } from "@/lib/auth-session";
 import { ROUTES } from "@/lib/routes";
 
 export function useSettings() {
   const router = useRouter();
   const queryClient = useQueryClient();
-  const notificationQuery = useMe<boolean, Error>({ query: { select: parseNotificationEnabled } });
-  const updateNotifications = useUpdateNotificationSettings<Error>();
+  const { notificationQuery, isSaving, handleChangeNotificationEnabled } = useNotificationGuide();
   const logout = useLogout<Error>();
-  const isBusy = updateNotifications.isPending || logout.isPending;
-
-  async function handleChangeNotifications(notificationEnabled: boolean) {
-    if (isBusy) return;
-    try {
-      const response = await updateNotifications.mutateAsync({ data: { notificationEnabled } });
-      const savedNotificationEnabled = parseNotificationEnabled(response);
-      await queryClient.cancelQueries({ queryKey: getMeQueryKey() });
-      queryClient.setQueryData<BaseResponseCurrentUserResponse>(getMeQueryKey(), (current) =>
-        current?.data
-          ? { ...current, data: { ...current.data, notificationEnabled: savedNotificationEnabled } }
-          : current,
-      );
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : MY_PAGE_MESSAGES.unknownError);
-    }
-  }
+  const isBusy = isSaving || logout.isPending;
 
   function handleLogoutError(error: unknown) {
     if (!isUnauthorized(error))
@@ -48,11 +26,13 @@ export function useSettings() {
   async function handleLogout() {
     if (isBusy) return;
     try {
-      // shortcut: 웹 푸시 등록(fid) 해제는 알림 작업에서 함께 보낸다.
-      await logout.mutateAsync({});
+      // 이 브라우저의 웹 푸시 등록도 함께 해제한다.
+      const fid = readStoredFid();
+      await logout.mutateAsync(fid ? { data: { fid } } : {});
     } catch (error) {
       handleLogoutError(error);
     } finally {
+      void unregisterWebPush();
       setAccessToken(null);
       queryClient.clear();
       router.replace(ROUTES.login);
@@ -63,7 +43,7 @@ export function useSettings() {
     notificationQuery,
     isBusy,
     isLoggingOut: logout.isPending,
-    handleChangeNotifications,
+    handleChangeNotificationEnabled,
     handleLogout,
     handleLogoutError,
   };

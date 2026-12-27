@@ -11,6 +11,7 @@ export const UI_MESSAGES = {
   done: "완료",
   invalidField: "입력 내용을 확인해 주세요",
   notifications: "알림",
+  unreadNotifications: "알림, 안 읽은 알림 있음",
   supportMail: {
     label: "문의하기",
   },
