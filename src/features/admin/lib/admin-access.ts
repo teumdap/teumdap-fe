@@ -1,14 +1,14 @@
 import { ApiError } from "@/api/fetcher";
+import { CurrentUserResponseRole } from "@/api/generated/models/currentUserResponseRole";
 import { CurrentUserResponseStatus } from "@/api/generated/models/currentUserResponseStatus";
 import { type AuthState } from "@/lib/auth-session";
 
-/** @description 권한 필드가 없는 동안 운영 빌드는 닫고, 개발 환경의 활성 회원만 미리보기를 허용한다. */
-export function canAccessAdmin(session: AuthState, environment: string): boolean {
-  // shortcut: API에 어드민 권한 필드가 없다. 필드가 제공되면 서버 권한 값으로 교체한다.
+/** @description 화면 진입만 가른다. 실제 어드민 API 차단은 서버 역할 검사가 맡는다. */
+export function canAccessAdmin(session: AuthState, role: string | undefined): boolean {
   return (
-    environment === "development" &&
     session.kind === "member" &&
-    session.status === CurrentUserResponseStatus.ACTIVE
+    session.status === CurrentUserResponseStatus.ACTIVE &&
+    role === CurrentUserResponseRole.ADMIN
   );
 }
 

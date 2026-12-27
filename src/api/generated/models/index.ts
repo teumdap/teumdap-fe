@@ -79,6 +79,7 @@ export * from './cardStatus';
 export * from './choice';
 export * from './counts';
 export * from './currentUserResponse';
+export * from './currentUserResponseRole';
 export * from './currentUserResponseStatus';
 export * from './cursorSliceResponseMyRegisteredSurveyResponse';
 export * from './cursorSliceResponseMySurveyResponse';
