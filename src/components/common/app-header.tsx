@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { type ReactNode } from "react";
 import ArrowLeftIcon from "@/assets/icons/arrow-left.svg";
-import BellIcon from "@/assets/icons/bell.svg";
 import BrandMarkIcon from "@/assets/icons/brand-mark.svg";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useHeaderScroll } from "@/hooks/use-header-scroll";
@@ -86,14 +85,9 @@ function AppHeader({ variant, title, back, rightSlot }: AppHeaderProps) {
           )}
         </div>
       )}
-      {(rightSlot || isHome) && (
+      {rightSlot && (
         <div className={cn("flex shrink-0 items-center", isHome ? "gap-1.5" : "gap-3")}>
           {rightSlot}
-          {isHome && (
-            <span role="img" aria-label={UI_MESSAGES.notifications}>
-              <BellIcon />
-            </span>
-          )}
         </div>
       )}
     </header>

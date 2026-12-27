@@ -19,6 +19,8 @@ export const ROUTES = {
   reportDetail: (surveyId: number, responseId: number) =>
     `/my-survey/${surveyId}/responses/${responseId}/report` as const,
   surveyRegister: "/my-survey/new",
+  notifications: "/notifications",
+  reclaimDetail: (reportId: number) => `/my-survey/reclaims/${reportId}` as const,
   myPage: "/my-page",
   helpTime: "/my-page/help-time",
   profileEdit: "/my-page/profile",

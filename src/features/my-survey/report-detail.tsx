@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
 const MESSAGES = MY_SURVEY_MESSAGES.reportDetail;
 const DATE_TIME_FORMAT = "YYYY.MM.DD HH:mm";
 
-function ReportDetailRow({ label, children }: { label: string; children: ReactNode }) {
+export function ReportDetailRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
       <dt className="text-label-md font-semibold">{label}</dt>
