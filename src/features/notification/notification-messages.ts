@@ -5,6 +5,7 @@ export const NOTIFICATION_MESSAGES = {
   loadMore: "더 보기",
   listLabel: "알림 목록",
   unread: "안 읽음",
+  permissionDenied: "브라우저 설정에서 알림을 허용해 주세요",
   types: {
     NEW_SURVEY_RESPONSE: {
       title: "새 응답이 도착했어요",
