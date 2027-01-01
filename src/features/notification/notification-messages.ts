@@ -51,8 +51,6 @@ export const NOTIFICATION_MESSAGES = {
       description:
         "카카오톡 안에서는 홈 화면 추가가 안 될 수 있어요.\nSafari나 Chrome에서 열어 주세요.",
     },
-    // shortcut: 이미 홈 화면 앱으로 쓰는 중일 때 문구는 디자인에 없어 임시 문구.
-    alreadyInstalled: "이미 홈 화면 앱으로 사용 중이에요",
     next: "다음",
     previous: "이전",
     confirm: "확인",
