@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, mock, test } from "bun:test";
 import { QueryClient } from "@tanstack/react-query";
-import { ApiError, setAccessToken } from "@/api/fetcher";
+import { ApiError, ServerUnavailableError, setAccessToken } from "@/api/fetcher";
 import {
   getAuthState,
   restoreCurrentUser,
@@ -75,6 +75,7 @@ test("4xx 재시도 제외, 서버·네트워크 오류는 한 번만 재시도"
   for (const status of [400, 401, 403, 404, 409, 429])
     expect(shouldRetryQuery(0, new ApiError(status, null))).toBe(false);
   expect(shouldRetryQuery(0, new ApiError(500, null))).toBe(true);
+  expect(shouldRetryQuery(0, new ServerUnavailableError())).toBe(false);
   expect(shouldRetryQuery(0, new TypeError("Failed to fetch"))).toBe(true);
   expect(shouldRetryQuery(1, new ApiError(500, null))).toBe(false);
 });
