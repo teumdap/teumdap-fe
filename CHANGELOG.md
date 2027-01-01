@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/teumdap/teumdap-fe/compare/teumdap-fe-v0.8.2...teumdap-fe-v0.9.0) (2027-01-01)
+
+
+### Features
+
+* 외부 설문 새 창 열기, 전체 토스트 디자인 적용 ([#100](https://github.com/teumdap/teumdap-fe/issues/100)) ([6f35a29](https://github.com/teumdap/teumdap-fe/commit/6f35a296b49d4f8f60d7f8c0adedf2c80a70c0d1))
+
 ## [0.8.2](https://github.com/teumdap/teumdap-fe/compare/teumdap-fe-v0.8.1...teumdap-fe-v0.8.2) (2027-01-01)
 
 
