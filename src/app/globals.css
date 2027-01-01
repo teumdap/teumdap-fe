@@ -239,14 +239,10 @@
 }
 
 @layer components {
+  /* 로그인 화면은 앱 폭 바깥과 안전 영역까지 같은 배경으로 채운다 */
+  body:has([data-slot="kakao-login"]:not([style*="display: none"], [style*="display: none"] *)),
   [data-slot="app-shell"]:has([data-slot="kakao-login"]) {
-    background-color: var(--surface-brand-primary);
-  }
-
-  @media (width <= theme(--breakpoint-app)) {
-    body:has([data-slot="kakao-login"]) {
-      background-color: var(--surface-brand-primary);
-    }
+    background-color: var(--login-background);
   }
 
   body {
