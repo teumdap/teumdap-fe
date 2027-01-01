@@ -20,7 +20,7 @@ import {
 import { SURVEY_REGISTER_MESSAGES as REGISTER_MESSAGES } from "@/features/my-survey/register/survey-register-messages";
 
 // shortcut: 디자인에 1~20분까지만 보여 30분 이후는 기존 목록 유지, 기획 확정 후 갱신
-export const SURVEY_DURATION_MINUTES = [1, 3, 5, 10, 15, 20, 30, 40, 50, 60] as const;
+export const SURVEY_DURATION_MINUTES = [1, 3, 5, 7, 10, 15, 20, 30, 40, 50, 60] as const;
 export const ETC_TEXT_LIMIT = 20;
 
 /** 하나를 고르고, "기타"면 직접 입력이 필요한 항목 */

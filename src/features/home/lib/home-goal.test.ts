@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 import { CardStatus } from "@/api/generated/models";
 import { getExpandedGoalSurveyId, getHomeGoal, HOME_GOAL_STATUS } from "./home-goal";
 import {
+  excludeHiddenSurveys,
   type HomeRecommendations,
   parseHomeRecommendations,
   type RecommendedSurvey,
@@ -113,4 +114,12 @@ test("목표 카드 선택 유지, 숨김·완료 후 첫 미완료 카드로 �
     getExpandedGoalSurveyId([{ ...survey, completed: true }, recommendations.goalSurveys[1]], 1),
   ).toBe(2);
   expect(getExpandedGoalSurveyId([{ ...survey, completed: true }], 1)).toBeUndefined();
+});
+
+test("되돌리기를 기다리는 숨긴 설문만 빼고, 나머지 순서는 유지", () => {
+  const withMore = { ...recommendations, moreSurveys: [{ ...survey, surveyId: 3 }] };
+  const visible = excludeHiddenSurveys(withMore, new Set([1, 3]));
+  expect(visible.goalSurveys.map((goalSurvey) => goalSurvey.surveyId)).toEqual([2]);
+  expect(visible.moreSurveys).toEqual([]);
+  expect(excludeHiddenSurveys(withMore, new Set())).toBe(withMore);
 });

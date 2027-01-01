@@ -37,5 +37,6 @@ export const PROFILE_MESSAGES = {
   drivingLicense: "운전면허 보유",
   loading: "프로필을 불러오는 중이에요",
   loadFailed: "프로필을 불러오지 못했어요",
+  underMinimumAge: "만 14세 미만은 가입할 수 없어요.",
   unknownError: "UNKNOWN_ERROR",
 } as const;

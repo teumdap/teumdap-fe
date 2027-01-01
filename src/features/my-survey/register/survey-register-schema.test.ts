@@ -142,7 +142,7 @@ test("소요 시간 선택지와 알 수 없는 대상 코드 검증", () => {
   for (const durationMinutes of SURVEY_DURATION_MINUTES) {
     assert.ok(surveyRegisterSchema.safeParse({ ...validSurvey, durationMinutes }).success);
   }
-  for (const durationMinutes of ["", 0, 2, 7, 61]) {
+  for (const durationMinutes of ["", 0, 2, 61]) {
     assert.equal(
       surveyRegisterSchema.safeParse({ ...validSurvey, durationMinutes }).success,
       false,

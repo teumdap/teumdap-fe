@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { AppToaster } from "@/components/common/app-toaster";
+import { UI_MESSAGES } from "@/lib/ui-messages";
 import { QueryProvider } from "@/providers/query-provider";
 import "./globals.css";
 
@@ -20,8 +21,8 @@ const jua = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "틈답",
-  description: "응답한 시간만큼 내 설문의 응답을 받는 리서치 품앗이",
+  title: UI_MESSAGES.serviceName,
+  description: UI_MESSAGES.tagline,
 };
 
 export const viewport: Viewport = {

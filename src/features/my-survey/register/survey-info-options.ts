@@ -15,16 +15,10 @@ export const SURVEY_PURPOSE_OPTIONS = [
 ] as const;
 
 export const SURVEY_FORMAT_OPTIONS = [
-  { value: SurveyCreateRequestMethod.MULTIPLE_CHOICE, label: "객관식 중심의 단순 설문" },
-  { value: SurveyCreateRequestMethod.OPEN_ENDED, label: "주관식·장문 위주 (인터뷰 대체)" },
-  {
-    value: SurveyCreateRequestMethod.PARTICIPATORY,
-    label: "참여형 (사용성 테스트, 서비스 체험 후 응답 등)",
-  },
-  {
-    value: SurveyCreateRequestMethod.EXPERIMENT_OR_TASK,
-    label: "실험·과제형 (영상 시청, 시나리오 수행 후 응답 등)",
-  },
+  { value: SurveyCreateRequestMethod.MULTIPLE_CHOICE, label: "선택형 (객관식 위주)" },
+  { value: SurveyCreateRequestMethod.OPEN_ENDED, label: "서술형 (주관식·장문 위주)" },
+  { value: SurveyCreateRequestMethod.PARTICIPATORY, label: "체험형 (서비스 사용 후 응답)" },
+  { value: SurveyCreateRequestMethod.EXPERIMENT_OR_TASK, label: "실험형 (영상·상황 제시 후 응답)" },
   { value: SurveyCreateRequestMethod.OTHER, label: "기타" },
 ] as const;
 
