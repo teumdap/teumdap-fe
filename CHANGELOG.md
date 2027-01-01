@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.8.0](https://github.com/teumdap/teumdap-fe/compare/teumdap-fe-v0.7.0...teumdap-fe-v0.8.0) (2027-01-01)
+
+
+### Features
+
+* 로그인 화면과 홈 헤더에 로고·소개 문구 적용 ([dc07c14](https://github.com/teumdap/teumdap-fe/commit/dc07c1499be863af43cc74b22d3b8fe9d7f12eb7))
+* 로그인 화면과 홈 헤더에 로고·소개 문구 적용 ([167fc85](https://github.com/teumdap/teumdap-fe/commit/167fc85ee81ef99c97c633d36537afd6aa167cf4))
+* 서버 배포 중 점검 안내 화면 추가 ([3789312](https://github.com/teumdap/teumdap-fe/commit/3789312bdc1f9b792678b4a4b3fee056f0322eec))
+* 서버 배포 중 점검 안내 화면 추가 ([fd40069](https://github.com/teumdap/teumdap-fe/commit/fd4006990d508c9c1c1e42874718233afa9adbfa))
+
+
+### Bug Fixes
+
+* 빈 화면 안내를 화면 가운데로 정렬 ([64824b6](https://github.com/teumdap/teumdap-fe/commit/64824b61f8c153d9a147c5f7396ea9ece31f231f))
+* 빈 화면 안내를 화면 가운데로 정렬 ([d1bf60b](https://github.com/teumdap/teumdap-fe/commit/d1bf60bdbb8f3d611684d8a701ef04fb09795783))
+* 전체 설문 스크롤 시 필터·정렬 영역 고정 ([#87](https://github.com/teumdap/teumdap-fe/issues/87)) ([3d82e1a](https://github.com/teumdap/teumdap-fe/commit/3d82e1ae2a40a5b2ccce3e0074ca4836be4a153b))
+
 ## [0.7.0](https://github.com/teumdap/teumdap-fe/compare/teumdap-fe-v0.6.0...teumdap-fe-v0.7.0) (2026-12-27)
 
 
