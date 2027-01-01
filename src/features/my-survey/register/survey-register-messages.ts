@@ -1,3 +1,5 @@
+import { UI_MESSAGES } from "@/lib/ui-messages";
+
 export const SURVEY_REGISTER_MESSAGES = {
   title: "설문 등록",
   stepQuestions: {
@@ -48,7 +50,7 @@ export const SURVEY_REGISTER_MESSAGES = {
   ageUnit: "세",
   ageRangeSeparator: "-",
   ageOrderError: "최소 나이는 최대 나이보다 클 수 없어요",
-  ageMinimumError: "품앗이는 만 14세 이상만 이용할 수 있어요",
+  ageMinimumError: `${UI_MESSAGES.serviceName}은 만 14세 이상만 이용할 수 있어요`,
   ageMaximumError: "100세 이하로 설정해 주세요",
   integerError: "정수로 입력해 주세요",
   requiredError: "필수 항목이에요",

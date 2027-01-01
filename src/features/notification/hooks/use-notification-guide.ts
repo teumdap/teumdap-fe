@@ -1,6 +1,5 @@
 "use client";
 
-import { toast } from "sonner";
 import { useNotificationGuideStore } from "@/features/notification/hooks/use-notification-guide-store";
 import { useNotificationSetting } from "@/features/notification/hooks/use-notification-setting";
 import {
@@ -9,9 +8,6 @@ import {
   readInstallEnvironment,
 } from "@/features/notification/lib/install-environment";
 import { getNotificationPermission } from "@/features/notification/lib/web-push";
-import { NOTIFICATION_MESSAGES } from "@/features/notification/notification-messages";
-
-const MESSAGES = NOTIFICATION_MESSAGES.guide;
 
 /**
  * @description 앱 추가·알림 켜기 안내의 시작점. 시트 진행은 NotificationGuide가 맡는다.
@@ -27,12 +23,7 @@ export function useNotificationGuide() {
   async function handleAddApp() {
     const start = getAddAppStart(readInstallEnvironment(), {
       canPromptInstall: installPrompt !== null,
-      notificationEnabled,
     });
-    if (start.kind === "already-installed") {
-      toast(MESSAGES.alreadyInstalled);
-      return;
-    }
     if (start.kind === "sheet") {
       openSheet(start.sheet);
       return;

@@ -43,21 +43,17 @@ export type GuideSheet =
   | { kind: "denied"; platform: InstallPlatform }
   | { kind: "in-app-browser" };
 
-export type AddAppStart =
-  | { kind: "sheet"; sheet: GuideSheet }
-  | { kind: "install-prompt" }
-  | { kind: "already-installed" };
+export type AddAppStart = { kind: "sheet"; sheet: GuideSheet } | { kind: "install-prompt" };
 
-/** @description "앱으로 추가하기"를 눌렀을 때 시작할 안내 */
+/**
+ * @description "앱으로 추가하기"를 눌렀을 때 시작할 안내.
+ * 홈 화면 앱으로 실행 중이면 이 메뉴를 보여 주지 않으므로 브라우저 탭만 다룬다.
+ */
 export function getAddAppStart(
   environment: InstallEnvironment,
-  options: { canPromptInstall: boolean; notificationEnabled: boolean },
+  options: { canPromptInstall: boolean },
 ): AddAppStart {
   if (environment.isInAppBrowser) return { kind: "sheet", sheet: { kind: "in-app-browser" } };
-  if (environment.isStandalone)
-    return options.notificationEnabled
-      ? { kind: "already-installed" }
-      : { kind: "sheet", sheet: { kind: "enable", progress: null } };
   if (environment.platform !== "ios" && options.canPromptInstall) return { kind: "install-prompt" };
   return {
     kind: "sheet",

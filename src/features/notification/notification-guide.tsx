@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect } from "react";
 import ShareIosIcon from "@/assets/icons/share-ios.svg";
 import SquarePlusIcon from "@/assets/icons/square-plus.svg";
+import logoSymbol from "@/assets/images/logo-symbol.svg";
 import { FirstResponsePrompt } from "@/features/notification/components/first-response-prompt";
 import { GuideSheet } from "@/features/notification/components/guide-sheet";
 import {
@@ -52,16 +54,16 @@ function AddStepsContent() {
   );
 }
 
-// shortcut: 앱 아이콘 이미지가 없어 서비스 이름으로 대신한다, 아이콘 PNG를 받으면 교체.
+// shortcut: 앱 아이콘 디자인이 없어 로고 심볼로 대신한다, 아이콘 PNG를 받으면 교체.
 function AppIcon({ className }: { className: string }) {
   return (
     <span
       className={cn(
-        "flex shrink-0 items-center justify-center bg-brand text-label-md font-semibold text-primary-foreground",
+        "flex shrink-0 items-center justify-center border border-line-subtle bg-background",
         className,
       )}
     >
-      {UI_MESSAGES.serviceName}
+      <Image src={logoSymbol} alt="" className="h-3/5 w-auto" />
     </span>
   );
 }

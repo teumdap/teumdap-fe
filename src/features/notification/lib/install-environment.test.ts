@@ -44,20 +44,11 @@ describe("환경 판별", () => {
 });
 
 describe("앱으로 추가하기", () => {
-  const options = { canPromptInstall: false, notificationEnabled: false };
-  test("인앱 브라우저, 이미 앱 실행 중, iOS·Android 안내", () => {
+  const options = { canPromptInstall: false };
+  test("인앱 브라우저, iOS·Android 안내", () => {
     expect(getAddAppStart(env({ isInAppBrowser: true }), options)).toEqual({
       kind: "sheet",
       sheet: { kind: "in-app-browser" },
-    });
-    expect(
-      getAddAppStart(env({ isStandalone: true }), { ...options, notificationEnabled: true }),
-    ).toEqual({
-      kind: "already-installed",
-    });
-    expect(getAddAppStart(env({ isStandalone: true }), options)).toEqual({
-      kind: "sheet",
-      sheet: { kind: "enable", progress: null },
     });
     expect(
       getAddAppStart(env({ platform: "ios" }), { ...options, canPromptInstall: true }),

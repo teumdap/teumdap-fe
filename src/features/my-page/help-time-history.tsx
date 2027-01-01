@@ -29,7 +29,6 @@ export function HelpTimeHistory() {
     { filter },
     { query: { select: parseHelpTimeHistory, placeholderData: keepPreviousData } },
   );
-  const selectedFilter = HELP_TIME_FILTER_OPTIONS.find((option) => option.code === filter);
   const showSkeleton =
     historyQuery.isPending ||
     (historyQuery.isPlaceholderData && historyQuery.data.entries.length === 0);
@@ -82,12 +81,9 @@ export function HelpTimeHistory() {
           (historyQuery.data.entries.length ? (
             <HelpTimeHistoryList entries={historyQuery.data.entries} />
           ) : (
-            <div className="flex flex-1 flex-col justify-center">
-              <EmptyState
-                title={selectedFilter?.emptyTitle ?? HELP_TIME_FILTER_OPTIONS[0].emptyTitle}
-                description={MESSAGES.emptyDescription}
-              />
-            </div>
+            <p className="flex flex-1 items-center justify-center text-center text-body-md text-foreground-secondary">
+              {MESSAGES.empty}
+            </p>
           ))}
       </div>
     </>
