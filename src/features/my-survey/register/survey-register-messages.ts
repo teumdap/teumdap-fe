@@ -6,7 +6,7 @@ export const SURVEY_REGISTER_MESSAGES = {
     info: "어떤 설문을 진행하시나요?",
     target: "설문 대상은 누구인가요?",
     intro: "설문을 소개해 주세요",
-    scale: "소요 시간과 응답 수를 정해 주세요",
+    scale: "소요 시간과 응답자 수를 정해 주세요",
   },
   stepProgress: (step: number) => `4단계 중 ${step}단계`,
   next: "다음",
