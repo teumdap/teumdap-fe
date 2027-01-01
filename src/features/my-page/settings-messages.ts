@@ -8,10 +8,10 @@ export const SETTINGS_MESSAGES = {
   withdraw: "탈퇴하기",
   withdrawConfirmTitle: "정말 탈퇴하시겠습니까?",
   withdrawNotices: [
+    "모집 중인 내 설문은 마감돼요.",
     "닉네임과 프로필이 지워져요.",
-    "시간 기록은 남지만 '탈퇴한 사용자'로 바뀌어요.",
-    // shortcut: 기획 확정 전 임시 문구, 확정되면 교체.
-    "남은 도움 시간은 사라지고, 모집 중인 내 설문은 마감돼요.",
+    "남은 도움 시간이 모두 사라져요.",
+    "탈퇴는 되돌릴 수 없어요.",
   ],
   cancelWithdraw: "취소",
 } as const;
