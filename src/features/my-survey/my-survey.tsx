@@ -38,7 +38,7 @@ export function MySurvey() {
           </Link>
         ))}
       </nav>
-      <div className="p-page-inset pb-24">
+      <div className="flex flex-1 flex-col p-page-inset pb-24">
         {isResponded ? <RespondedSurveyList /> : <RegisteredSurveyList />}
       </div>
       <div className="pointer-events-none fixed bottom-[calc(var(--app-bottom-height)+(--spacing(4)))] left-app-center z-20 flex w-full max-w-app min-w-app-min -translate-x-1/2 justify-end px-page-inset">
