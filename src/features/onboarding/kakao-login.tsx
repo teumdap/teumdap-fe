@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import CircleCloseIcon from "@/assets/icons/circle-close.svg";
 import KakaoIcon from "@/assets/icons/kakao.svg";
+import logo from "@/assets/images/logo.svg";
 import { Button } from "@/components/ui/button";
 import {
   getLoginErrorMessage,
@@ -27,21 +29,16 @@ export function KakaoLogin() {
   }
 
   return (
-    <section data-slot="kakao-login" className="flex flex-1 flex-col bg-brand px-page-inset pb-8">
+    <section
+      data-slot="kakao-login"
+      className="flex flex-1 flex-col bg-login-background px-page-inset pb-8"
+    >
       <div className="flex flex-1 items-center justify-center py-8">
-        <div className="flex -translate-y-6 flex-col items-center gap-4 text-center">
-          {/* shortcut: 로고·카피 미확정, 디자인 확정 시 자리표시자 교체 */}
-          <div className="flex flex-col items-center gap-1.5">
-            <div className="flex h-15.5 w-19.75 items-center justify-center bg-inverse-foreground text-caption-lg text-foreground">
-              {KAKAO_LOGIN_MESSAGES.logoPlaceholder}
-            </div>
-            <h1 className="font-emphasis text-display-lg text-inverse-foreground">
-              {KAKAO_LOGIN_MESSAGES.title}
-            </h1>
-          </div>
-          <p className="text-caption-lg text-inverse-foreground-secondary">
-            {KAKAO_LOGIN_MESSAGES.copyPlaceholder}
-          </p>
+        <div className="flex -translate-y-10 flex-col items-center gap-2.5 text-center">
+          <p className="text-body-lg font-medium">{KAKAO_LOGIN_MESSAGES.tagline}</p>
+          <h1>
+            <Image src={logo} alt={KAKAO_LOGIN_MESSAGES.title} width={165} height={60} preload />
+          </h1>
         </div>
       </div>
       <div className="relative pt-3">

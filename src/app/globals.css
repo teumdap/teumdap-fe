@@ -73,6 +73,7 @@
   --color-foreground-quaternary: var(--foreground-neutral-quaternary);
   --color-brand: var(--surface-brand-primary);
   --color-brand-subtle: var(--surface-brand-secondary);
+  --color-login-background: var(--login-background);
   --color-kakao: var(--kakao-background);
   --color-kakao-foreground: var(--kakao-foreground);
   --color-positive: var(--foreground-positive-primary);
@@ -209,6 +210,8 @@
   --ring: var(--surface-brand-primary);
 
   /* 프로젝트 고유 토큰 */
+  /* tokens.json 원시값 orange.20. 이 색을 쓰는 semantic 토큰이 없어 직접 둔다 */
+  --login-background: #fff7f4;
   --kakao-background: #fee500;
   --kakao-foreground: #333333;
   --kakao-button-height: 3.3125rem;
