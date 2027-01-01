@@ -12,6 +12,7 @@ import { type SurveyId } from "@/api/survey-response";
 import { showParticipationNotice } from "@/features/explore/components/participation-notice";
 import { EXPLORE_MESSAGES as MESSAGES } from "@/features/explore/explore-messages";
 import {
+  openSurveyWindow,
   rememberExternalSurvey,
   validateExternalSurveyUrl,
 } from "@/features/explore/lib/external-survey-navigation";
@@ -28,6 +29,7 @@ export function useStartSurvey(surveyId: SurveyId) {
   async function handleStartSurvey() {
     if (starting.current) return;
     starting.current = true;
+    const surveyWindow = openSurveyWindow();
     try {
       const response = await startMutation.mutateAsync({ surveyId });
       const result = startResponseSchema.safeParse(response?.data);
@@ -40,8 +42,11 @@ export function useStartSurvey(surveyId: SurveyId) {
         queryClient.invalidateQueries({ queryKey: getMySurveyResponsesInfiniteQueryKey() }),
       ]);
       rememberExternalSurvey(surveyId, responseId);
-      window.location.assign(validatedUrl);
+      // 새 창이 막힌 환경에서는 지금 탭에서 이동한다.
+      if (surveyWindow) surveyWindow.location.replace(validatedUrl);
+      else window.location.assign(validatedUrl);
     } catch (error) {
+      surveyWindow?.close();
       const code = error instanceof Error ? error.message : MESSAGES.unknownError;
       showParticipationNotice(getParticipationNotice(code) ?? code, "error");
       void queryClient.invalidateQueries({ queryKey: getDetailQueryKey(surveyId) });
