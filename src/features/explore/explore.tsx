@@ -112,7 +112,7 @@ function ExploreContent() {
     setFilterOpen(false);
   }
   return (
-    <div className="pt-2.5 pb-4">
+    <div className="flex flex-1 flex-col pt-2.5 pb-4">
       <ExploreFilterChips
         duration={filter.duration}
         onSelectDuration={(duration) => handleApplyFilter({ duration })}
@@ -126,7 +126,7 @@ function ExploreContent() {
           onSelectSort={(sort) => handleApplyFilter({ sort })}
         />
       </div>
-      <div aria-busy={queries.surveysQuery.isFetching}>
+      <div aria-busy={queries.surveysQuery.isFetching} className="flex flex-1 flex-col">
         <ExploreResults filter={filter} {...queries} />
       </div>
       {filterOpen && (

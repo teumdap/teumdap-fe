@@ -71,7 +71,7 @@ function ReceivedResponseList({ surveyId }: { surveyId: SurveyId }) {
           </ul>
         </>
       ) : (
-        <p className="mt-16 text-center text-body-md text-foreground-secondary">
+        <p className="flex flex-1 items-center justify-center text-center text-body-md text-foreground-secondary">
           {MESSAGES.receivedEmpty.title}
         </p>
       )}
@@ -95,7 +95,7 @@ export function ReceivedResponses({ surveyId }: { surveyId: SurveyId }) {
         back={{ href: ROUTES.mySurvey }}
         rightSlot={<CurrentHelpTime />}
       />
-      <div className="flex flex-col gap-4 px-page-inset pb-page-inset">
+      <div className="flex flex-1 flex-col gap-4 px-page-inset pb-page-inset">
         <ReceivedResponseList surveyId={surveyId} />
       </div>
     </>

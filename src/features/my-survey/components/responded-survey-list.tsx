@@ -14,7 +14,7 @@ import { UI_MESSAGES } from "@/lib/ui-messages";
 export function RespondedSurveyList() {
   const [filter, setFilter] = useState<ResponseFilter>(RESPONSE_FILTER.ALL);
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-1 flex-col gap-4">
       <ToggleGroup
         value={[filter]}
         onValueChange={(filters) => {
@@ -65,18 +65,20 @@ function RespondedSurveyResults({ filter }: { filter: ResponseFilter }) {
   if (!responses.length && !hasNextPage) {
     const showParticipate = filter === RESPONSE_FILTER.ALL || filter === RESPONSE_FILTER.ACCEPTED;
     return (
-      <EmptyState
-        {...MESSAGES.respondedEmpty[filter]}
-        appearance="plain"
-        action={
-          showParticipate
-            ? {
-                label: MESSAGES.participate,
-                onClick: () => router.push(ROUTES.explore),
-              }
-            : undefined
-        }
-      />
+      <div className="flex flex-1 flex-col justify-center">
+        <EmptyState
+          {...MESSAGES.respondedEmpty[filter]}
+          appearance="plain"
+          action={
+            showParticipate
+              ? {
+                  label: MESSAGES.participate,
+                  onClick: () => router.push(ROUTES.explore),
+                }
+              : undefined
+          }
+        />
+      </div>
     );
   }
   return (

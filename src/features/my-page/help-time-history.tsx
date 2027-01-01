@@ -37,7 +37,10 @@ export function HelpTimeHistory() {
   return (
     <>
       <AppHeader title={MESSAGES.title} back={{ onBack: () => router.back() }} />
-      <div aria-busy={historyQuery.isFetching} className="px-page-inset pt-1 pb-10">
+      <div
+        aria-busy={historyQuery.isFetching}
+        className="flex flex-1 flex-col px-page-inset pt-1 pb-10"
+      >
         {historyQuery.data && historyQuery.data.helpTimeBalance < 0 && (
           <Alert variant="destructive" className="my-2">
             <AlertTitle>{formatHelpTime(historyQuery.data.helpTimeBalance)}</AlertTitle>
@@ -79,10 +82,12 @@ export function HelpTimeHistory() {
           (historyQuery.data.entries.length ? (
             <HelpTimeHistoryList entries={historyQuery.data.entries} />
           ) : (
-            <EmptyState
-              title={selectedFilter?.emptyTitle ?? HELP_TIME_FILTER_OPTIONS[0].emptyTitle}
-              description={MESSAGES.emptyDescription}
-            />
+            <div className="flex flex-1 flex-col justify-center">
+              <EmptyState
+                title={selectedFilter?.emptyTitle ?? HELP_TIME_FILTER_OPTIONS[0].emptyTitle}
+                description={MESSAGES.emptyDescription}
+              />
+            </div>
           ))}
       </div>
     </>
