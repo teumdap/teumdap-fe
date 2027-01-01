@@ -144,7 +144,7 @@
   --dialog-viewport-inset: 1.5rem;
   --dialog-max-width: 24rem;
   --dialog-max-width-sm: 16rem;
-  --toast-radius: 9999px;
+  --toast-radius: var(--radius-lg);
   --toast-width: calc(min(var(--app-viewport-width), var(--app-max-width)) - var(--page-inset) * 2);
   --toast-inset-inline: max(
     var(--page-inset),
