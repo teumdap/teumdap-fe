@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { CardStatus } from "@/api/generated/models";
-import { recruitmentSchema } from "@/api/survey-response";
+import { recruitmentSchema, type SurveyId } from "@/api/survey-response";
 import { HOME_MESSAGES } from "@/features/home/home-messages";
 
 const recommendationSchema = z.object({
@@ -35,3 +35,17 @@ export function parseHomeRecommendations(response: unknown) {
 
 export type RecommendedSurvey = z.infer<typeof recommendationSchema>;
 export type HomeRecommendations = ReturnType<typeof parseHomeRecommendations>;
+
+/** @description 되돌리기를 기다리는 동안 숨긴 설문을 목록에서 뺀다. 되돌리면 원래 자리로 돌아온다 */
+export function excludeHiddenSurveys(
+  recommendations: HomeRecommendations,
+  hiddenSurveyIds: ReadonlySet<SurveyId>,
+): HomeRecommendations {
+  if (hiddenSurveyIds.size === 0) return recommendations;
+  const isVisible = (survey: RecommendedSurvey) => !hiddenSurveyIds.has(survey.surveyId);
+  return {
+    ...recommendations,
+    goalSurveys: recommendations.goalSurveys.filter(isVisible),
+    moreSurveys: recommendations.moreSurveys.filter(isVisible),
+  };
+}

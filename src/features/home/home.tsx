@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { type ReactNode } from "react";
-import { type SurveyId } from "@/api/survey-response";
 import { EmptyState } from "@/components/common/empty-state";
 import { buttonVariants } from "@/components/ui/button";
 import { EXPLORE_MESSAGES } from "@/features/explore/explore-messages";
@@ -18,12 +17,8 @@ import { UI_MESSAGES } from "@/lib/ui-messages";
 import { cn } from "@/lib/utils";
 
 export function Home() {
-  const { recommendationsQuery, hideMutation } = useTodayRecommendations();
-  const recommendations = recommendationsQuery.data;
-  function handleHideSurvey(surveyId: SurveyId) {
-    if (hideMutation.isPending) return;
-    hideMutation.mutate({ surveyId });
-  }
+  const { recommendationsQuery, recommendations, isHiding, handleHideSurvey } =
+    useTodayRecommendations();
   let goalContent: ReactNode = null;
   if (recommendationsQuery.isPending) {
     return <HomeSkeleton />;
@@ -53,7 +48,7 @@ export function Home() {
         <HomeGoalSurveys
           key={recommendations.recDate}
           recommendations={recommendations}
-          isHiding={hideMutation.isPending}
+          isHiding={isHiding}
           onHideSurvey={handleHideSurvey}
         />
       </>
@@ -83,7 +78,7 @@ export function Home() {
                   key={survey.surveyId}
                   survey={survey}
                   appearance="more"
-                  isHiding={hideMutation.isPending}
+                  isHiding={isHiding}
                   onHide={() => handleHideSurvey(survey.surveyId)}
                 />
               ))}

@@ -9,6 +9,7 @@ export const HOME_MESSAGES = {
   completionDescription: "모은 시간으로 내 설문 응답을 받아 보세요",
   hideSurvey: (title: string) => `${title} 홈 추천에서 숨기기`,
   hidden: "홈 목록에서 제거했어요. 전체 설문에선 계속 확인할 수 있어요.",
+  undoHide: "되돌리기",
   completed: "응답 완료",
   empty: {
     title: "현재 내 프로필 조건에 맞는 설문이 없어요",
