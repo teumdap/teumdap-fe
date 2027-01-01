@@ -48,6 +48,17 @@ export function getCertificationReturnRoute(returnTo: string | null) {
   );
 }
 
+/**
+ * @description 외부 설문용 새 창을 연다. 시작 API를 기다린 뒤 열면 브라우저가 팝업으로 막으므로
+ * 누른 순간 빈 창을 열고 주소는 나중에 넣는다. 막히면 null.
+ */
+export function openSurveyWindow() {
+  const surveyWindow = window.open("", "_blank");
+  // 외부 설문 페이지가 틈답 탭을 조작하지 못하게 연결을 끊는다.
+  if (surveyWindow) surveyWindow.opener = null;
+  return surveyWindow;
+}
+
 export function validateExternalSurveyUrl(externalUrl: string) {
   const parsedUrl = new URL(externalUrl);
   if (
