@@ -2,8 +2,7 @@ import { UI_MESSAGES } from "@/lib/ui-messages";
 
 export const KAKAO_LOGIN_MESSAGES = {
   title: UI_MESSAGES.serviceName,
-  logoPlaceholder: "로고 심볼",
-  copyPlaceholder: "카피 - 추후 지정",
+  tagline: "서로의 답이 되어 주는 시간",
   continueWithKakao: "카카오로 계속하기",
   failed: "로그인하지 못했어요. 잠시 후 다시 시도해 주세요.",
 } as const;

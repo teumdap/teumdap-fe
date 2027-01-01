@@ -23,6 +23,11 @@ export const UI_MESSAGES = {
   myHelpTime: "내 도움시간",
   helpTimeUnit: "분",
   retry: "다시 시도",
+  // shortcut: 기획 확정 전 임시 문구
+  serverUnavailable: {
+    title: "잠시 점검 중이에요",
+    description: "더 나은 서비스를 위해 잠깐 정비하고 있어요.\n완료까지 약 3~5분 걸려요.",
+  },
   imageUpload: {
     type: "JPG, PNG 이미지만 첨부할 수 있어요",
     size: "용량이 너무 커서 업로드에 실패했어요. 10MB 이하 이미지로 첨부해주세요.",

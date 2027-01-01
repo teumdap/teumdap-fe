@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { type ReactNode } from "react";
 import ArrowLeftIcon from "@/assets/icons/arrow-left.svg";
-import BrandMarkIcon from "@/assets/icons/brand-mark.svg";
+import logo from "@/assets/images/logo.svg";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useHeaderScroll } from "@/hooks/use-header-scroll";
 import { UI_MESSAGES } from "@/lib/ui-messages";
@@ -64,11 +65,8 @@ function AppHeader({ variant, title, back, rightSlot }: AppHeaderProps) {
       )}
     >
       {isHome ? (
-        <div className="flex flex-1 items-center gap-1.25 text-brand">
-          <BrandMarkIcon className="shrink-0" />
-          <span className="font-emphasis text-emphasis-label-lg leading-[normal]">
-            {UI_MESSAGES.serviceName}
-          </span>
+        <div className="flex flex-1 items-center">
+          <Image src={logo} alt={UI_MESSAGES.serviceName} width={60} height={22} />
         </div>
       ) : (
         <div className="flex min-w-0 flex-1 items-center gap-0.5">

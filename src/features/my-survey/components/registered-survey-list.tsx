@@ -33,14 +33,16 @@ export function RegisteredSurveyList() {
   if (!surveysQuery.data) return <RegisteredSurveysSkeleton />;
   if (!surveysQuery.data.length && !surveysQuery.hasNextPage)
     return (
-      <EmptyState
-        {...MESSAGES.registeredEmpty}
-        appearance="plain"
-        action={{
-          label: MESSAGES.firstSurvey,
-          onClick: () => router.push(ROUTES.surveyRegister),
-        }}
-      />
+      <div className="flex flex-1 flex-col justify-center">
+        <EmptyState
+          {...MESSAGES.registeredEmpty}
+          appearance="plain"
+          action={{
+            label: MESSAGES.firstSurvey,
+            onClick: () => router.push(ROUTES.surveyRegister),
+          }}
+        />
+      </div>
     );
   const selectedSurvey = surveysQuery.data.find((survey) => survey.surveyId === dialog?.surveyId);
   return (

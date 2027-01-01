@@ -1,5 +1,10 @@
 import { type QueryClient } from "@tanstack/react-query";
-import { ApiError, hasAccessToken, refreshAccessToken } from "@/api/fetcher";
+import {
+  ApiError,
+  hasAccessToken,
+  refreshAccessToken,
+  ServerUnavailableError,
+} from "@/api/fetcher";
 import { me } from "@/api/generated/endpoints/user/user";
 import { type BaseResponseCurrentUserResponse } from "@/api/generated/models/baseResponseCurrentUserResponse";
 import { CurrentUserResponseStatus } from "@/api/generated/models/currentUserResponseStatus";
@@ -65,9 +70,11 @@ export function subscribeToUnauthorized(
   };
 }
 
-/** @description 4xx는 재시도하지 않고, 네트워크·서버 오류는 한 번 재시도한다. */
+/**
+ * @description 4xx는 재시도하지 않고, 네트워크·서버 오류는 한 번 재시도한다.
+ * 서버 점검 중에는 재시도하지 않는다. 점검 화면이 복구 뒤 실패한 조회를 다시 불러온다.
+ */
 export function shouldRetryQuery(failureCount: number, error: unknown) {
-  return (
-    failureCount < 1 && !(error instanceof ApiError && error.status >= 400 && error.status < 500)
-  );
+  const isClientError = error instanceof ApiError && error.status >= 400 && error.status < 500;
+  return failureCount < 1 && !isClientError && !(error instanceof ServerUnavailableError);
 }

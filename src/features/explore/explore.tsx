@@ -112,21 +112,23 @@ function ExploreContent() {
     setFilterOpen(false);
   }
   return (
-    <div className="pt-2.5 pb-4">
-      <ExploreFilterChips
-        duration={filter.duration}
-        onSelectDuration={(duration) => handleApplyFilter({ duration })}
-        onOpenFilter={() => setFilterOpen(true)}
-        filterOpen={filterOpen}
-      />
-      <div className="mt-2.5 flex items-center justify-between gap-4 border-t border-line-subtle pt-1.5 pr-3 pl-page-inset text-foreground-secondary">
-        {isEmptyResult && <p className="text-label-sm font-medium">{MESSAGES.emptyCount}</p>}
-        <ExploreSortSelect
-          sort={filter.sort}
-          onSelectSort={(sort) => handleApplyFilter({ sort })}
+    <div className="flex flex-1 flex-col pb-4">
+      <div className="sticky top-[calc(var(--header-height)+env(safe-area-inset-top,0px))] z-10 bg-background pt-2.5">
+        <ExploreFilterChips
+          duration={filter.duration}
+          onSelectDuration={(duration) => handleApplyFilter({ duration })}
+          onOpenFilter={() => setFilterOpen(true)}
+          filterOpen={filterOpen}
         />
+        <div className="mt-2.5 flex items-center justify-between gap-4 border-t border-line-subtle pt-1.5 pr-3 pl-page-inset text-foreground-secondary">
+          {isEmptyResult && <p className="text-label-sm font-medium">{MESSAGES.emptyCount}</p>}
+          <ExploreSortSelect
+            sort={filter.sort}
+            onSelectSort={(sort) => handleApplyFilter({ sort })}
+          />
+        </div>
       </div>
-      <div aria-busy={queries.surveysQuery.isFetching}>
+      <div aria-busy={queries.surveysQuery.isFetching} className="flex flex-1 flex-col">
         <ExploreResults filter={filter} {...queries} />
       </div>
       {filterOpen && (

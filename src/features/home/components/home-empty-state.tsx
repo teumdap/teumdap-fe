@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 export function HomeEmptyState() {
   return (
-    <section className="mt-2.5 flex flex-col items-center gap-5 px-8 py-20 text-center">
+    <section className="flex flex-1 flex-col items-center justify-center gap-5 px-8 py-10 text-center">
       <div className="flex flex-col gap-1">
         <h1 className="text-title-md font-semibold break-keep">{HOME_MESSAGES.empty.title}</h1>
         <p className="text-body-md text-foreground-secondary">
