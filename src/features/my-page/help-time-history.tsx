@@ -7,6 +7,7 @@ import { useMyHelpTime } from "@/api/generated/endpoints/user/user";
 import { MyHelpTimeFilter } from "@/api/generated/models";
 import { AppHeader } from "@/components/common/app-header";
 import { EmptyState } from "@/components/common/empty-state";
+import { CurrentHelpTime } from "@/components/domain/current-help-time";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { HelpTimeHistoryList } from "@/features/my-page/components/help-time-history-list";
@@ -35,7 +36,11 @@ export function HelpTimeHistory() {
 
   return (
     <>
-      <AppHeader title={MESSAGES.title} back={{ onBack: () => router.back() }} />
+      <AppHeader
+        title={MESSAGES.title}
+        back={{ onBack: () => router.back() }}
+        rightSlot={<CurrentHelpTime />}
+      />
       <div
         aria-busy={historyQuery.isFetching}
         className="flex flex-1 flex-col px-page-inset pt-1 pb-10"
