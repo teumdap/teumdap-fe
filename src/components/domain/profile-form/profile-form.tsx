@@ -13,6 +13,8 @@ import { ProfileRequiredFields } from "./profile-required-fields";
 import { type ProfileValues, profileSchema } from "./profile-schema";
 import { useNicknameCheck } from "./use-nickname-check";
 
+const UNDER_MINIMUM_AGE = "UNDER_MINIMUM_AGE";
+
 type ProfileFormProps = {
   initialProfile: ProfileValues;
   options: ProfileOptions;
@@ -34,6 +36,7 @@ export function ProfileForm({
   onSaveProfile,
 }: ProfileFormProps) {
   const formId = useId();
+  const formRef = useRef<HTMLFormElement>(null);
   const submissionInFlight = useRef(false);
   const [saveError, setSaveError] = useState<string>();
   const form = useForm<ProfileValues>({
@@ -57,7 +60,18 @@ export function ProfileForm({
       await onSaveProfile(profile);
       form.reset(profile);
     } catch (error) {
-      setSaveError(error instanceof Error ? error.message : PROFILE_MESSAGES.unknownError);
+      const saveErrorCode = error instanceof Error ? error.message : PROFILE_MESSAGES.unknownError;
+      // 나이 제한은 생년월일 칸 아래에 보여 주고 그 칸을 화면에 띄운다. 맨 아래 알림은 스크롤해야 보인다.
+      // 저장 중에는 fieldset이 비활성이라 포커스를 옮길 수 없어 스크롤만 한다.
+      const isBirthDateRejected = saveErrorCode === UNDER_MINIMUM_AGE && "birthDate" in profile;
+      if (isBirthDateRejected) {
+        form.setError("birthDate", { message: PROFILE_MESSAGES.underMinimumAge });
+        const birthDateInput = formRef.current?.elements.namedItem("birthDate");
+        if (birthDateInput instanceof HTMLElement)
+          birthDateInput.scrollIntoView({ block: "center" });
+        return;
+      }
+      setSaveError(saveErrorCode);
     }
   }
 
@@ -74,7 +88,7 @@ export function ProfileForm({
 
   return (
     <FormProvider {...form}>
-      <form id={formId} onSubmit={handleSubmitProfile} noValidate>
+      <form ref={formRef} id={formId} onSubmit={handleSubmitProfile} noValidate>
         <fieldset
           disabled={isSubmitting}
           className="flex min-w-0 flex-col gap-4 px-page-inset pt-2 pb-10"
@@ -92,7 +106,10 @@ export function ProfileForm({
           <ProfileRequiredFields options={options} />
           <ProfileOptionalFields options={options} />
           {saveError && (
-            <Alert variant="destructive">
+            <Alert
+              ref={(saveErrorAlert) => saveErrorAlert?.scrollIntoView({ block: "center" })}
+              variant="destructive"
+            >
               <AlertDescription>{saveError}</AlertDescription>
             </Alert>
           )}
