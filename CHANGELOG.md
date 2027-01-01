@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.2](https://github.com/teumdap/teumdap-fe/compare/teumdap-fe-v0.8.1...teumdap-fe-v0.8.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* QA 수정 (되돌리기 토스트 디자인·응답자 수 제목·도움 시간 내역 잔액) ([#97](https://github.com/teumdap/teumdap-fe/issues/97)) ([dcaef45](https://github.com/teumdap/teumdap-fe/commit/dcaef45e96b2b98b90d74434507aea4d287daa9e))
+
 ## [0.8.1](https://github.com/teumdap/teumdap-fe/compare/teumdap-fe-v0.8.0...teumdap-fe-v0.8.1) (2027-01-01)
 
 
