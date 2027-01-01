@@ -1,5 +1,6 @@
 export const UI_MESSAGES = {
   serviceName: "틈답",
+  tagline: "서로의 답이 되어 주는 시간",
   anyone: "누구나",
   checkingSession: "로그인 상태를 확인하고 있어요",
   loading: "불러오는 중이에요",
