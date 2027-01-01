@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.8.1](https://github.com/teumdap/teumdap-fe/compare/teumdap-fe-v0.8.0...teumdap-fe-v0.8.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* QA 수정 (문구·소요 시간 7분·탈퇴 안내·나이 제한 오류·추천 되돌리기) ([#94](https://github.com/teumdap/teumdap-fe/issues/94)) ([ead01a6](https://github.com/teumdap/teumdap-fe/commit/ead01a6e8652d90ac8e05743304c26b730a935a3))
+* 도움 시간 내역 빈 화면을 한 줄 안내로 변경 ([#91](https://github.com/teumdap/teumdap-fe/issues/91)) ([8feeb63](https://github.com/teumdap/teumdap-fe/commit/8feeb63dbe1b06e7d03627ffb4bfce106f9535a9))
+* 로그인 화면 배경을 화면 전체에 적용 ([#90](https://github.com/teumdap/teumdap-fe/issues/90)) ([0a17434](https://github.com/teumdap/teumdap-fe/commit/0a1743490e990c466b26a71222f166d329469c46))
+* 안내 시트 앱 아이콘을 로고 심볼로 교체 ([#93](https://github.com/teumdap/teumdap-fe/issues/93)) ([746d610](https://github.com/teumdap/teumdap-fe/commit/746d610990884e43ac1efd9bcf92cfc1dde2ea07))
+* 홈 화면 앱으로 실행 중이면 앱으로 추가하기 숨김 ([#92](https://github.com/teumdap/teumdap-fe/issues/92)) ([8fff379](https://github.com/teumdap/teumdap-fe/commit/8fff3796e3795a31f67018b3cc185dd55d9a6069))
+
 ## [0.8.0](https://github.com/teumdap/teumdap-fe/compare/teumdap-fe-v0.7.0...teumdap-fe-v0.8.0) (2027-01-01)
 
 
