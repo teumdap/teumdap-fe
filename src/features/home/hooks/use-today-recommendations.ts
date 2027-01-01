@@ -17,15 +17,6 @@ import {
 } from "@/features/home/lib/home-recommendations";
 
 const HIDE_UNDO_DURATION_MS = 3000;
-// 디자인의 되돌리기 토스트(어두운 배경 + 브랜드색 글자 버튼). 전역 토스트 스타일을 이 토스트에서만 덮어쓴다.
-const UNDO_TOAST_CLASS_NAMES = {
-  toast:
-    "rounded-lg! border-none! bg-inverse! py-1.5! pr-2! pl-4! text-inverse-foreground! backdrop-blur-[3px]",
-  title: "px-0.5 py-1 text-body-md! font-normal! break-keep opacity-88",
-  // 글자 버튼은 32px이지만 눌리는 영역은 위아래로 늘려 44px을 맞춘다.
-  actionButton:
-    "relative h-8! rounded-sm! bg-transparent! px-2! text-label-sm! font-medium! text-brand! after:absolute after:-inset-y-1.5 after:inset-x-0",
-};
 
 /**
  * @description 오늘의 추천과 숨기기. 숨기기 취소 API가 없어 토스트가 떠 있는 동안은 화면에서만 빼 두고,
@@ -79,7 +70,8 @@ export function useTodayRecommendations() {
     }
     toast(HOME_MESSAGES.hidden, {
       duration: HIDE_UNDO_DURATION_MS,
-      classNames: UNDO_TOAST_CLASS_NAMES,
+      // 글자 버튼이 붙는 토스트는 디자인상 오른쪽 여백이 좁다.
+      classNames: { toast: "pr-2!" },
       action: {
         label: HOME_MESSAGES.undoHide,
         onClick: () => {
